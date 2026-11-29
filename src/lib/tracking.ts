@@ -6,6 +6,8 @@
  * Until then window.gtag and window.fbq do not exist, so the optional
  * chaining here makes all events silent without consent.
  */
+/** Google Tag Manager container (GTM-XXXX). If set, GA4 and other tags can be managed in GTM. */
+export const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID ?? "";
 export const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID ?? "";
 export const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID ?? "";
 /** Conversion label for "lead" in Google Ads (the part after the slash in the snippet). */

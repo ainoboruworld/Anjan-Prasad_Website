@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { CONSENT_EVENT, readConsent, type StoredConsent } from "@/lib/consent";
-import { GA4_ID, GOOGLE_ADS_ID, META_PIXEL_ID } from "@/lib/tracking";
+import { GA4_ID, GOOGLE_ADS_ID, GTM_ID, META_PIXEL_ID } from "@/lib/tracking";
+
+type GtagFn = NonNullable<Window["gtag"]>;
 
 /**
  * Loads Google (GA4 + Google Ads) and Meta Pixel only for the categories the
@@ -13,7 +15,7 @@ import { GA4_ID, GOOGLE_ADS_ID, META_PIXEL_ID } from "@/lib/tracking";
  */
 export function Analytics() {
   const pathname = usePathname();
-  const state = useRef({ google: false, meta: false });
+  const state = useRef({ google: false, gtm: false, meta: false });
   const lastPath = useRef<string | null>(null);
 
   useEffect(() => {
@@ -22,6 +24,7 @@ export function Analytics() {
       if (!c) return;
       if ((c.analytics && GA4_ID) || (c.marketing && GOOGLE_ADS_ID)) loadGoogle(c);
       else if (state.current.google) updateGoogleConsent(c);
+      if ((c.analytics || c.marketing) && GTM_ID) loadGtm(c);
       if (c.marketing && META_PIXEL_ID) loadMeta();
     };
     apply();
@@ -34,26 +37,53 @@ export function Analytics() {
         return;
       }
       state.current.google = true;
-      window.dataLayer = window.dataLayer ?? [];
-      window.gtag = function gtag() {
-        // gtag must receive the arguments object itself.
-        // eslint-disable-next-line prefer-rest-params
-        window.dataLayer!.push(arguments);
-      };
-      window.gtag("consent", "default", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
-      });
+      const gt = ensureGoogleShell();
       updateGoogleConsent(c);
       const script = document.createElement("script");
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID || GOOGLE_ADS_ID}`;
       document.head.appendChild(script);
-      window.gtag("js", new Date());
-      if (GA4_ID) window.gtag("config", GA4_ID);
-      if (GOOGLE_ADS_ID) window.gtag("config", GOOGLE_ADS_ID);
+      gt("js", new Date());
+      if (GA4_ID) gt("config", GA4_ID);
+      if (GOOGLE_ADS_ID) gt("config", GOOGLE_ADS_ID);
+    }
+
+    /**
+     * dataLayer + gtag with Consent Mode defaults denied. Must run before any
+     * Google script. Returns the gtag function for this page view.
+     */
+    function ensureGoogleShell(): GtagFn {
+      if (window.gtag) return window.gtag;
+      window.dataLayer = window.dataLayer ?? [];
+      const gt: GtagFn = function gtag() {
+        // gtag must receive the arguments object itself.
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer!.push(arguments);
+      };
+      window.gtag = gt;
+      gt("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+      return gt;
+    }
+
+    /** Google Tag Manager container. Its tags read the same Consent Mode state. */
+    function loadGtm(c: StoredConsent) {
+      if (state.current.gtm) {
+        updateGoogleConsent(c);
+        return;
+      }
+      state.current.gtm = true;
+      ensureGoogleShell();
+      updateGoogleConsent(c);
+      window.dataLayer!.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+      document.head.appendChild(script);
     }
 
     function updateGoogleConsent(c: StoredConsent) {
