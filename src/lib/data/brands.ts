@@ -37,7 +37,6 @@ export const VENTURES: (BrandLogo & { role: string })[] = [
 ];
 
 export const COMPANIES_ADVISED: BrandLogo[] = [
-  { slug: "fortune-500", name: "Fortune 500", width: 150, height: 44 },
   { slug: "american-express", name: "American Express", width: 150, height: 10 },
   { slug: "sony", name: "Sony", width: 149, height: 27 },
   { slug: "dabur", name: "Dabur", width: 49, height: 44 },

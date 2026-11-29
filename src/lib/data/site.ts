@@ -48,7 +48,6 @@ export const NAV: NavItem[] = [
       { group: "Brands built", label: "Fundamentals", href: "/brands/fundamentals" },
       { group: "Brands built", label: "Sapiens", href: "/brands/sapiens" },
       { group: "Brands advised", label: "Assure Clinic", href: "/brands/assure-clinic" },
-      { group: "Brands advised", label: "Fortune 500 conglomerate", href: "/brands/fortune-500" },
       { label: "All brands", href: "/brands" },
     ],
   },
