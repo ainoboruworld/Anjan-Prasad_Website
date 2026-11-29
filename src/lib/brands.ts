@@ -147,7 +147,7 @@ function merge(cms: Brand, seed?: Brand): Brand {
 
 export async function getBrandCatalog(): Promise<BrandCategory[]> {
   const [cmsCats, cmsBrands] = await Promise.all([getBrandCategoriesCms(), getBrandsCms()]);
-  const seedBySlug = new Map(BRAND_PAGES.map((b) => [b.slug, fromSeed(b)]));
+  const seedBySlug = new Map(BRAND_PAGES.filter((b) => !b.hidden).map((b) => [b.slug, fromSeed(b)]));
 
   // Categories: CMS when any exist, otherwise the built-in two.
   const cats: { slug: string; name: string }[] = cmsCats.length

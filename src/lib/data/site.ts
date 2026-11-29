@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: "Anjan Prasad",
-  title: "Anjan Prasad | Business Consultant, Business Advisor and Business Mentor",
+  title: "Anjan Prasad | Business Consultant, Advisor and Mentor",
   description:
     "Anjan Prasad is a business consultant, business advisor and business mentor who has built profitable businesses. Strategy, growth, marketing and go-to-market guidance for founders and people starting out.",
   email: "performance@noboruworld.com",
@@ -48,7 +48,6 @@ export const NAV: NavItem[] = [
       { group: "Brands built", label: "Fundamentals", href: "/brands/fundamentals" },
       { group: "Brands built", label: "Sapiens", href: "/brands/sapiens" },
       { group: "Brands advised", label: "Assure Clinic", href: "/brands/assure-clinic" },
-      { group: "Brands advised", label: "Fortune 500 conglomerate", href: "/brands/fortune-500" },
       { label: "All brands", href: "/brands" },
     ],
   },

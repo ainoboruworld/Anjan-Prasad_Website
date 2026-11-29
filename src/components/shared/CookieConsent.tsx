@@ -17,6 +17,7 @@ export function CookieConsent() {
   const stored = useSyncExternalStore(subscribe, snapshot, serverSnapshot);
   const [forcedOpen, setForcedOpen] = useState(false);
   const [dismissed, setDismissed] = useState(false);
+  const [minimised, setMinimised] = useState(false);
   const [customise, setCustomise] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
@@ -38,6 +39,15 @@ export function CookieConsent() {
   const visible = !dismissed && (forcedOpen || stored === "none");
   if (!visible) return null;
 
+  // Collapsed to a small tab so it never hides the page content for long.
+  if (minimised) {
+    return (
+      <button type="button" className="ck-pill" onClick={() => setMinimised(false)} aria-label="Open cookie choices">
+        Cookies
+      </button>
+    );
+  }
+
   const save = (choice: { analytics: boolean; marketing: boolean }) => {
     writeConsent(choice);
     setDismissed(true);
@@ -47,6 +57,9 @@ export function CookieConsent() {
 
   return (
     <div className="ck" role="dialog" aria-modal="false" aria-labelledby="ck-title">
+      <button type="button" className="ck-close" aria-label="Minimise cookie choices" onClick={() => setMinimised(true)}>
+        ×
+      </button>
       <span className="lab ck-eyebrow">Cookies</span>
       <h2 id="ck-title" className="ck-title">
         Your privacy. <em>Your choice.</em>

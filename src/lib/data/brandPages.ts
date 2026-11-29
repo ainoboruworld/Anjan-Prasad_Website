@@ -52,6 +52,8 @@ export interface BrandPage {
   since?: string;
   /** True while the page is a short summary rather than a full case study. */
   draft?: boolean;
+  /** Unfinished: kept out of the menu, sitemap and routes until its story is written. */
+  hidden?: boolean;
 }
 
 export const BRAND_PAGES: BrandPage[] = [
@@ -149,6 +151,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "pinkfly",
+    hidden: true,
     name: "Pinkfly",
     kind: "founded",
     role: "Founder",
@@ -160,6 +163,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "auxman",
+    hidden: true,
     name: "Auxman",
     kind: "founded",
     role: "Founder",
@@ -171,6 +175,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "fundamentals",
+    hidden: true,
     name: "Fundamentals",
     kind: "founded",
     role: "Founder",
@@ -182,6 +187,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "sapiens",
+    hidden: true,
     name: "Sapiens",
     kind: "founded",
     role: "Founder",
@@ -225,22 +231,6 @@ export const BRAND_PAGES: BrandPage[] = [
     quote: ["Noboru helped us attract more patients, reduce ad costs and grow our clinic.", "Dr. Priyanka, Assure Clinic"],
     lesson:
       "In healthcare, intent beats reach. A hundred right clicks outperform a million wrong ones, and falling acquisition cost is what lets growth fund itself. The growth supported expansion to 13 outlets and a ₹15 Cr raise.",
-  },
-  {
-    slug: "fortune-500",
-    name: "Fortune 500 conglomerate",
-    kind: "advised",
-    role: "Advisor, through Noboru World",
-    sector: "Enterprise",
-    headline: "Transforming the digital experience of a Fortune 500 conglomerate.",
-    story: [
-      "Large organisations rarely lack ideas or budget. What they lack is a clear information architecture and the discipline to make a website serve the people who actually use it.",
-      "This engagement, delivered through Noboru World, rebuilt the digital experience from the structure up. The full case study is in the Knowledge Hub.",
-    ],
-    work: ["Information architecture", "UX revamp", "Technical SEO"],
-    cases: ["case-study-fortune-500-conglomerate"],
-    lesson:
-      "Size doesn't protect you from the basics. The most valuable thing we did for a company that large was make its website answer the three questions a visitor actually arrives with.",
   },
 ];
 

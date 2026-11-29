@@ -65,6 +65,8 @@ export interface Article {
   publishedAt: string;
   readTime: string;
   excerpt: string;
+  /** Search-result description; falls back to the excerpt when absent. */
+  metaDescription?: string;
   image: string;
   /** Kicker shown on the article banner. */
   kicker: string;
@@ -151,6 +153,7 @@ export const ARTICLES: Article[] = [
     publishedAt: "2025-06-01",
     readTime: "7 min read",
     excerpt: "9× return on ad spend, −62% cost per lead.",
+    metaDescription: "How a digital launch behind 5,000 EV bookings in four days was built: 9× return on ad spend and 62% lower cost per lead.",
     image: "/images/life-3.jpg",
     kicker: "Case Studies",
     caseStudy: {
@@ -281,6 +284,7 @@ export const ARTICLES: Article[] = [
     publishedAt: "2025-04-01",
     readTime: "7 min read",
     excerpt: "667× search clicks, 142× impressions.",
+    metaDescription: "How a Fortune 500 conglomerate restructured hundreds of competing pages: 667× search clicks and 142× impressions.",
     image: "/images/life-5.jpg",
     kicker: "Case Studies",
     caseStudy: {
