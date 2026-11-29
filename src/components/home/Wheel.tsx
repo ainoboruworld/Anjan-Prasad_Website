@@ -2,7 +2,7 @@
 
 import { SecHead } from "../shared/SecHead";
 import type { PageSection } from "@/lib/sections";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Cta } from "../ui/Cta";
 import { AreaIcon, WheelPanes } from "../shared/WheelPanes";
 import { AREAS, type Area, type AreaKey } from "@/lib/data/areas";
@@ -14,11 +14,17 @@ import { AREAS, type Area, type AreaKey } from "@/lib/data/areas";
 export function Wheel({ sec, areas = AREAS }: { sec?: PageSection; areas?: Area[] }) {
   const [active, setActive] = useState<AreaKey>("tech");
   const [hold, setHold] = useState(false);
+  // Synchronous mirror of `hold`: a queued tick cannot override a pick.
+  const holdRef = useRef(false);
+  const pause = (v: boolean) => {
+    holdRef.current = v;
+    setHold(v);
+  };
 
   useEffect(() => {
     if (hold) return;
     const t = setInterval(() => {
-      if (document.hidden) return;
+      if (holdRef.current || document.hidden) return;
       setActive((k) => {
         const i = AREAS.findIndex((a) => a.key === k);
         return AREAS[(i + 1) % AREAS.length].key;
@@ -38,7 +44,7 @@ export function Wheel({ sec, areas = AREAS }: { sec?: PageSection; areas?: Area[
           </div>
         </div>
 
-        <div className="whg" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+        <div className="whg" onMouseEnter={() => pause(true)} onMouseLeave={() => pause(false)}>
           <div className="wring">
             <div className="wtrack" />
             <div className="whub">
@@ -60,8 +66,8 @@ export function Wheel({ sec, areas = AREAS }: { sec?: PageSection; areas?: Area[
                 onMouseEnter={() => setActive(a.key)}
                 onFocus={() => setActive(a.key)}
                 onClick={() => {
+                  pause(true);
                   setActive(a.key);
-                  setHold(true);
                 }}
               >
                 <span className="wi">

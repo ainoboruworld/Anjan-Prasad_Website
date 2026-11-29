@@ -15,7 +15,15 @@ export function Diagnosis({ initialKey, areas = AREAS, beforeForm }: { initialKe
   const [active, setActive] = useState<AreaKey>(start);
   // Auto-advancing slideshow: each service holds for 3.5 seconds, pausing
   // once the visitor interacts (hover, focus or click).
-  const [hold, setHold] = useState(Boolean(initialKey && findArea(initialKey)));
+  const initialHold = Boolean(initialKey && findArea(initialKey));
+  const [hold, setHold] = useState(initialHold);
+  // Mirrors `hold` synchronously, so a timer tick that is already queued
+  // cannot move the selection after the visitor has picked an area.
+  const holdRef = useRef(initialHold);
+  const pause = (v: boolean) => {
+    holdRef.current = v;
+    setHold(v);
+  };
   const [presetArea, setPresetArea] = useState<string | undefined>(
     initialKey ? findArea(initialKey)?.name : undefined
   );
@@ -24,7 +32,7 @@ export function Diagnosis({ initialKey, areas = AREAS, beforeForm }: { initialKe
   useEffect(() => {
     if (hold) return;
     const t = setInterval(() => {
-      if (document.hidden) return;
+      if (holdRef.current || document.hidden) return;
       setActive((k) => {
         const i = areas.findIndex((a) => a.key === k);
         return areas[(i + 1) % areas.length].key;
@@ -58,7 +66,7 @@ export function Diagnosis({ initialKey, areas = AREAS, beforeForm }: { initialKe
             </div>
           </div>
 
-          <div className="dxg" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+          <div className="dxg" onMouseEnter={() => pause(true)} onMouseLeave={() => pause(false)}>
             <div className="dxl" role="tablist" aria-label="Areas">
               {areas.map((a) => (
                 <button
@@ -70,7 +78,10 @@ export function Diagnosis({ initialKey, areas = AREAS, beforeForm }: { initialKe
                   data-k={a.key}
                   onMouseEnter={() => setActive(a.key)}
                   onFocus={() => setActive(a.key)}
-                  onClick={() => setActive(a.key)}
+                  onClick={() => {
+                    pause(true);
+                    setActive(a.key);
+                  }}
                 >
                   <em>{a.index}</em>
                   <span>{a.name}</span>
