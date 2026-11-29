@@ -9,6 +9,8 @@ import { Footer } from "@/components/layout/Footer";
 import { Loader } from "@/components/shared/Loader";
 import { NewsletterPopup } from "@/components/shared/NewsletterPopup";
 import { SiteChrome } from "@/components/layout/SiteChrome";
+import { Analytics } from "@/components/shared/Analytics";
+import { CookieConsent } from "@/components/shared/CookieConsent";
 import { SITE } from "@/lib/data/site";
 import { env } from "@/lib/env";
 
@@ -117,6 +119,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           </SiteChrome>
         </QueryProvider>
         <SpeedInsights />
+        <Analytics />
+        <CookieConsent />
       </body>
     </html>
   );

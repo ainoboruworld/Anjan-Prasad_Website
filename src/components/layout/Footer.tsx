@@ -4,6 +4,7 @@ import { NewsletterForm } from "../forms/NewsletterForm";
 import { SITE } from "@/lib/data/site";
 import { getSiteSeo } from "@/lib/sanity";
 import { Socials } from "../shared/Socials";
+import { CookieSettingsButton } from "../shared/CookieConsent";
 
 export async function Footer() {
   const site = await getSiteSeo();
@@ -80,6 +81,7 @@ export async function Footer() {
           <div>
             <Link href="/privacy">Privacy Policy</Link>
             <Link href="/terms">Terms &amp; Conditions</Link>
+            <CookieSettingsButton />
           </div>
         </div>
       </div>

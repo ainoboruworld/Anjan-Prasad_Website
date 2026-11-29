@@ -1,0 +1,30 @@
+/* Cookie consent banner. Brand palette and type from site.css. */
+.ck{position:fixed;left:24px;bottom:24px;z-index:150;width:min(440px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow:auto;background:var(--off);color:var(--navy);border:1px solid var(--navy);padding:28px 28px 24px;box-shadow:0 30px 60px -30px rgba(11,26,46,.45);animation:ckIn .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ckIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.ck .ck-eyebrow{display:block;margin-bottom:10px}
+.ck .ck-title{font:400 28px/1.1 var(--font-serif);letter-spacing:-.01em;color:var(--navy);margin:0 0 14px}
+.ck .ck-title em{color:var(--slate)}
+.ck .ck-copy{font:400 14px/1.6 var(--font-sans);color:var(--harb);margin:0 0 20px}
+.ck .ck-copy a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.ck .ck-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck .ck-btn{display:block;width:100%;height:48px;border:1px solid var(--navy);background:transparent;color:var(--navy);font:500 12px var(--font-sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+.ck .ck-primary{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.ck .ck-primary:hover{background:var(--navy);border-color:var(--navy);color:var(--off)}
+.ck .ck-secondary{background:var(--navy);color:var(--off)}
+.ck .ck-secondary:hover{background:var(--harb)}
+.ck .ck-outline{margin-top:10px}
+.ck .ck-outline:hover{background:var(--navy);color:var(--off)}
+.ck .ck-btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ck .ck-panel{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.ck .ck-switch{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck .ck-switch span{display:flex;flex-direction:column;gap:2px}
+.ck .ck-switch strong{font:500 14px var(--font-sans);color:var(--navy)}
+.ck .ck-switch small{font:400 12.5px/1.5 var(--font-sans);color:var(--slate)}
+.ck .ck-switch input{width:18px;height:18px;accent-color:var(--navy);flex:0 0 auto}
+.ck .ck-save{margin-top:16px}
+.ck-settings{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .ck{left:12px;right:12px;bottom:12px;width:auto;padding:22px 20px 20px}
+  .ck .ck-title{font-size:24px}
+  .ck .ck-row{grid-template-columns:1fr}
+}
