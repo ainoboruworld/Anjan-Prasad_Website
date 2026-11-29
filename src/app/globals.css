@@ -10,6 +10,7 @@
 @import "../styles/site.css";
 @import "../styles/brands.css";
 @import "../styles/hero-slideshow.css";
+@import "../styles/consent.css";
 
 /* Brand fonts come from next/font (see src/app/layout.tsx). */
 :root {

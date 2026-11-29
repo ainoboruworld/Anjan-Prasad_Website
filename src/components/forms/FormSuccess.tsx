@@ -9,6 +9,7 @@ import { playSuccessChime } from "@/lib/successChime";
 import { addWorkingDays, downloadReminder, formatReplyDate } from "@/lib/replyDate";
 import { ARTICLES, articleHref } from "@/lib/data/articles";
 import { areaNote } from "@/lib/journey/sequences";
+import { trackLead } from "@/lib/tracking";
 
 /**
  * Post-submission panel shared by every lead form. Quiet and short:
@@ -31,6 +32,10 @@ export function FormSuccess({
   area?: string;
   prefill?: { name?: string; email?: string };
 }) {
+  // One conversion per successful submission: the panel mounts only after a successful submit.
+  useEffect(() => {
+    trackLead("form");
+  }, []);
   const first = (prefill?.name ?? "").trim().split(/\s+/)[0];
   const heading = title ?? (first ? `Thank you, ${first}.` : "Thank you.");
   const replyBy = addWorkingDays(new Date(), workingDays);
