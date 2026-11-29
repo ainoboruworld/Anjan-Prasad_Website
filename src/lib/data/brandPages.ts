@@ -52,6 +52,8 @@ export interface BrandPage {
   since?: string;
   /** True while the page is a short summary rather than a full case study. */
   draft?: boolean;
+  /** Unfinished: kept out of the menu, sitemap and routes until its story is written. */
+  hidden?: boolean;
 }
 
 export const BRAND_PAGES: BrandPage[] = [
@@ -149,6 +151,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "pinkfly",
+    hidden: true,
     name: "Pinkfly",
     kind: "founded",
     role: "Founder",
@@ -160,6 +163,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "auxman",
+    hidden: true,
     name: "Auxman",
     kind: "founded",
     role: "Founder",
@@ -171,6 +175,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "fundamentals",
+    hidden: true,
     name: "Fundamentals",
     kind: "founded",
     role: "Founder",
@@ -182,6 +187,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "sapiens",
+    hidden: true,
     name: "Sapiens",
     kind: "founded",
     role: "Founder",

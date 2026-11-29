@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/data/site";
 
-export const metadata: Metadata = { title: "Terms & Conditions", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = {
+  title: "Terms & Conditions",
+  description: "The terms for using anjanprasad.com and for the programmes, workshops and content offered on it.",
+  alternates: { canonical: "/terms" },
+};
 
 export default function TermsPage() {
   return (

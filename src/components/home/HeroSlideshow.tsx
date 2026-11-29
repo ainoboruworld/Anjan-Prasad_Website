@@ -138,10 +138,18 @@ export function HeroSlideshow({ slides }: { slides: HeroSlide[] }) {
             <div className="wrap">
               <div className="sl-text">
                 {s.eyebrow && <span className="lab">{s.eyebrow}</span>}
-                <h1>
-                  {title.plain}
-                  {title.em && <em>{title.em}</em>}
-                </h1>
+                {/* One H1 per page: the first slide carries it; later slides are H2s with the same styling. */}
+                {i === 0 ? (
+                  <h1>
+                    {title.plain}
+                    {title.em && <em>{title.em}</em>}
+                  </h1>
+                ) : (
+                  <h2>
+                    {title.plain}
+                    {title.em && <em>{title.em}</em>}
+                  </h2>
+                )}
                 {s.body && <p>{s.body}</p>}
                 <div className="more">
                   <Cta href={s.ctaHref}>{s.ctaLabel}</Cta>

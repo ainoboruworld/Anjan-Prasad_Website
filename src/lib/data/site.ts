@@ -2,7 +2,7 @@
 
 export const SITE = {
   name: "Anjan Prasad",
-  title: "Anjan Prasad | Business Consultant, Business Advisor and Business Mentor",
+  title: "Anjan Prasad | Business Consultant, Advisor and Mentor",
   description:
     "Anjan Prasad is a business consultant, business advisor and business mentor who has built profitable businesses. Strategy, growth, marketing and go-to-market guidance for founders and people starting out.",
   email: "performance@noboruworld.com",

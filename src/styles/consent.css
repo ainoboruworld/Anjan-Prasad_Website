@@ -23,6 +23,11 @@
 .ck .ck-switch small{font:400 12.5px/1.5 var(--font-sans);color:var(--slate)}
 .ck .ck-switch input{width:18px;height:18px;accent-color:var(--navy);flex:0 0 auto}
 .ck .ck-save{margin-top:16px}
+.ck .ck-close{position:absolute;top:8px;right:10px;width:32px;height:32px;background:none;border:0;color:var(--navy);font:300 22px/1 var(--font-sans);cursor:pointer;opacity:.6}
+.ck .ck-close:hover{opacity:1}
+.ck{padding-top:30px}
+.ck-pill{position:fixed;right:20px;bottom:20px;z-index:150;height:40px;padding:0 16px;background:var(--navy);color:var(--off);border:0;font:500 11px var(--font-sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;box-shadow:0 12px 30px -14px rgba(11,26,46,.6)}
+.ck-pill:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .ck-settings{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 /* Phones: a compact bar, so the banner never covers most of the page. */
 @media(max-width:600px){

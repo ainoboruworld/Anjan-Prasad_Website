@@ -17,7 +17,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const a = await getArticle(slug);
   if (!a) return { title: "Not found" };
-  const title = a.metaTitle ?? a.title;
+  // Search results cut long titles; keep the title under ~50 characters (the site name is added after it).
+  const shortTitle = (t: string, max = 50) => (t.length <= max ? t : `${t.slice(0, max).replace(/\s+\S*$/, "")}…`);
+  const title = a.metaTitle ?? shortTitle(a.title);
   const description = a.metaDescription ?? a.excerpt;
   return {
     title,
