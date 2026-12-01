@@ -143,20 +143,23 @@ function toArticle(p: RawPost, seed?: Article): CmsArticle {
 }
 
 /** All articles, CMS first (by slug), then the local seed. */
+/** Removed from the site for good; a copy left in the Studio must not bring it back. */
+const RETIRED_SLUGS = new Set(["case-study-fortune-500-conglomerate"]);
+
 export async function getArticles(): Promise<CmsArticle[]> {
   const sanity = getSanityClient();
-  if (!sanity) return ARTICLES;
+  if (!sanity) return ARTICLES.filter((a) => !RETIRED_SLUGS.has(a.slug));
   try {
     const raw = await sanity.fetch<RawPost[]>(POST_QUERY, {}, { next: { revalidate: REVALIDATE_SECONDS } });
     const seedBySlug = new Map(ARTICLES.map((a) => [a.slug, a]));
-    const cms = raw.filter((p) => !p.hidden).map((p) => toArticle(p, seedBySlug.get(p.slug)));
+    const cms = raw.filter((p) => !p.hidden && !RETIRED_SLUGS.has(p.slug)).map((p) => toArticle(p, seedBySlug.get(p.slug)));
     // A hidden CMS post also suppresses its built-in seed twin, so hiding a
     // seeded case study in the Studio removes it from the whole site.
     const seen = new Set(raw.map((p) => p.slug));
-    return [...cms, ...ARTICLES.filter((a) => !seen.has(a.slug))];
+    return [...cms, ...ARTICLES.filter((a) => !seen.has(a.slug) && !RETIRED_SLUGS.has(a.slug))];
   } catch (err) {
     console.warn("[sanity] fetch failed, using seed content:", (err as Error).message);
-    return ARTICLES;
+    return ARTICLES.filter((a) => !RETIRED_SLUGS.has(a.slug));
   }
 }
 
