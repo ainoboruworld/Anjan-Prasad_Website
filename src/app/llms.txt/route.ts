@@ -21,7 +21,7 @@ export async function GET() {
     `- [Speaking](${site}/speaking): podcasts, business schools and events.`,
     "",
     "## Brands built, led and advised",
-    ...brands.map((b) => `- [${b.name}](${site}/brands/${b.slug}): ${[b.role, b.shortDescription].filter(Boolean).join(". ")}`),
+    ...brands.filter((b) => !b.comingSoon).map((b) => `- [${b.name}](${site}/brands/${b.slug}): ${[b.role, b.shortDescription].filter(Boolean).join(". ")}`),
     "",
     "## Case studies and articles",
     ...ARTICLES.map((a) => `- [${a.title}](${site}/knowledge-hub/${a.slug}): ${a.excerpt}`),

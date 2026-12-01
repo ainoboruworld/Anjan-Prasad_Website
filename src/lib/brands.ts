@@ -50,6 +50,8 @@ export interface Brand {
   quote?: [string, string];
   cases?: { slug: string; title: string; image: string; readTime: string }[];
   draft?: boolean;
+  /** Story not written yet: listed as "Coming soon" with no page content. */
+  comingSoon?: boolean;
   source: "cms" | "seed";
 }
 
@@ -90,6 +92,7 @@ function fromSeed(b: BrandPage): Brand {
     quote: b.quote,
     cases,
     draft: b.draft,
+    comingSoon: b.comingSoon,
     source: "seed",
   };
 }
@@ -147,7 +150,7 @@ function merge(cms: Brand, seed?: Brand): Brand {
 
 export async function getBrandCatalog(): Promise<BrandCategory[]> {
   const [cmsCats, cmsBrands] = await Promise.all([getBrandCategoriesCms(), getBrandsCms()]);
-  const seedBySlug = new Map(BRAND_PAGES.filter((b) => !b.hidden).map((b) => [b.slug, fromSeed(b)]));
+  const seedBySlug = new Map(BRAND_PAGES.map((b) => [b.slug, fromSeed(b)]));
 
   // Categories: CMS when any exist, otherwise the built-in two.
   const cats: { slug: string; name: string }[] = cmsCats.length
@@ -179,7 +182,7 @@ export async function getBrand(slug: string): Promise<Brand | undefined> {
 
 /** The lightweight shape the header needs; safe to pass to a client component. */
 export interface BrandsMenuData {
-  categories: { slug: string; name: string; brands: { slug: string; name: string; role?: string; previewUrl?: string; logoUrl?: string }[] }[];
+  categories: { slug: string; name: string; brands: { slug: string; name: string; role?: string; previewUrl?: string; logoUrl?: string; comingSoon?: boolean }[] }[];
 }
 
 export async function getBrandsMenu(): Promise<BrandsMenuData> {
@@ -188,7 +191,7 @@ export async function getBrandsMenu(): Promise<BrandsMenuData> {
     categories: cats.map((c) => ({
       slug: c.slug,
       name: c.name,
-      brands: c.brands.map((b) => ({ slug: b.slug, name: b.name, role: b.role, previewUrl: b.previewUrl ?? b.heroImage?.url, logoUrl: b.logoUrl })),
+      brands: c.brands.map((b) => ({ slug: b.slug, name: b.name, role: b.role, previewUrl: b.previewUrl ?? b.heroImage?.url, logoUrl: b.logoUrl, comingSoon: b.comingSoon })),
     })),
   };
 }

@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { slug } = await params;
   const b = await getBrand(slug);
   if (!b) return { title: "Not found" };
+  if (b.comingSoon) return { title: `${b.name} — Coming soon`, robots: { index: false, follow: false } };
   const title = b.role ? `${b.name} — ${b.role}` : b.name;
   const description = b.shortDescription ?? `${b.name}: one of the brands Anjan Prasad has built or advised.`;
   const og = sized(b.heroImage?.url ?? b.previewUrl, 1200, { height: 630 });
@@ -58,6 +59,24 @@ export default async function BrandPage({ params }: { params: Params }) {
   const { slug } = await params;
   const b = await getBrand(slug);
   if (!b) notFound();
+  if (b.comingSoon) {
+    return (
+      <main className="pg on" id="main">
+        <header className="ph1">
+          <div className="wrap">
+            <span className="lab">Brands · {b.name}</span>
+            <h1>
+              Coming <em>soon.</em>
+            </h1>
+            <p>The story of {b.name} is being written. Check back soon.</p>
+            <Link className="cta" href="/brands">
+              All brands <span>→</span>
+            </Link>
+          </div>
+        </header>
+      </main>
+    );
+  }
   const cats = await getBrandCatalog();
   const all = cats.flatMap((c) => c.brands);
   const categoryName = cats.find((c) => c.slug === b.categorySlug)?.name;

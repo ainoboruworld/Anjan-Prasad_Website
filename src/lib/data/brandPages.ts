@@ -52,8 +52,8 @@ export interface BrandPage {
   since?: string;
   /** True while the page is a short summary rather than a full case study. */
   draft?: boolean;
-  /** Unfinished: kept out of the menu, sitemap and routes until its story is written. */
-  hidden?: boolean;
+  /** Story not written yet: shown in the menu as "Coming soon", with a coming-soon page. */
+  comingSoon?: boolean;
 }
 
 export const BRAND_PAGES: BrandPage[] = [
@@ -81,7 +81,7 @@ export const BRAND_PAGES: BrandPage[] = [
       "Case studies with real numbers: 9× revenue for a dermatology chain, 5,000 EV bookings in four days",
       "The operating lessons that every business I've advised since has benefited from",
     ],
-    cases: ["case-study-assure-clinic", "case-study-ev-launch", "case-study-fortune-500-conglomerate"],
+    cases: ["case-study-assure-clinic", "case-study-ev-launch"],
     website: "https://noboruworld.com",
     lesson:
       "A business isn't the idea or the logo. It's whether people pay you, again and again, at a price that leaves something over. Noboru taught me that the expensive way, and it's the first thing I check in any business I advise now.",
@@ -151,7 +151,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "pinkfly",
-    hidden: true,
+    comingSoon: true,
     name: "Pinkfly",
     kind: "founded",
     role: "Founder",
@@ -163,7 +163,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "auxman",
-    hidden: true,
+    comingSoon: true,
     name: "Auxman",
     kind: "founded",
     role: "Founder",
@@ -175,7 +175,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "fundamentals",
-    hidden: true,
+    comingSoon: true,
     name: "Fundamentals",
     kind: "founded",
     role: "Founder",
@@ -187,7 +187,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "sapiens",
-    hidden: true,
+    comingSoon: true,
     name: "Sapiens",
     kind: "founded",
     role: "Founder",
