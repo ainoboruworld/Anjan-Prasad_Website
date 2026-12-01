@@ -107,11 +107,17 @@ export function Header({ brands }: { brands?: BrandsMenuData }) {
                           <span aria-hidden>+</span>
                         </button>
                         <div className="acc-list" hidden={catOpen !== i}>
-                          {c.brands.map((b) => (
-                            <Link key={b.slug} href={`/brands/${b.slug}`} onClick={() => setDdKey(null)}>
-                              {b.name}
-                            </Link>
-                          ))}
+                          {c.brands.map((b) =>
+                            b.comingSoon ? (
+                              <span key={b.slug} className="soon">
+                                {b.name} <small>Coming soon</small>
+                              </span>
+                            ) : (
+                              <Link key={b.slug} href={`/brands/${b.slug}`} onClick={() => setDdKey(null)}>
+                                {b.name}
+                              </Link>
+                            )
+                          )}
                         </div>
                       </div>
                     ))}
@@ -198,17 +204,24 @@ export function Header({ brands }: { brands?: BrandsMenuData }) {
                   <small>{c.name}</small>
                   <span aria-hidden>+</span>
                 </summary>
-                {c.brands.map((b) => (
-                  <Link href={`/brands/${b.slug}`} key={b.slug} className="mb-item">
-                    {b.logoUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={b.logoUrl} alt="" loading="lazy" />
-                    ) : (
+                {c.brands.map((b) =>
+                  b.comingSoon ? (
+                    <span key={b.slug} className="mb-item soon">
                       <i>{b.name[0]}</i>
-                    )}
-                    {b.name}
-                  </Link>
-                ))}
+                      {b.name} <small>Coming soon</small>
+                    </span>
+                  ) : (
+                    <Link href={`/brands/${b.slug}`} key={b.slug} className="mb-item">
+                      {b.logoUrl ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={b.logoUrl} alt="" loading="lazy" />
+                      ) : (
+                        <i>{b.name[0]}</i>
+                      )}
+                      {b.name}
+                    </Link>
+                  )
+                )}
               </details>
             ))
           : groupChildren(NAV.find((n) => n.label === "Brands")?.children ?? []).map(([group, links]) => (

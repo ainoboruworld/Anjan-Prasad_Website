@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
       { source: "/media", destination: "/about#hear", permanent: true },
       { source: "/corporate-training", destination: "/business-advisory", permanent: true },
       { source: "/counselling", destination: "/contact", permanent: true },
+      { source: "/knowledge-hub/case-study-fortune-500-conglomerate", destination: "/knowledge-hub", permanent: true },
     ];
   },
 };

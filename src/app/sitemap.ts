@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [articles, brands] = await Promise.all([getArticles(), getAllBrands()]);
   return [
     ...pages.map((p) => ({ url: `${base}${p}`, lastModified: new Date(), changeFrequency: "weekly" as const })),
-    ...brands.map((b) => ({ url: `${base}/brands/${b.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const })),
+    ...brands.filter((b) => !b.comingSoon).map((b) => ({ url: `${base}/brands/${b.slug}`, lastModified: new Date(), changeFrequency: "monthly" as const })),
     ...articles.map((a) => ({
       url: `${base}/knowledge-hub/${a.slug}`,
       lastModified: new Date(a.publishedAt),

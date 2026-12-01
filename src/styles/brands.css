@@ -235,3 +235,9 @@ nav .l .dd .menu.acc .all::after{display:none!important}
 @media(prefers-reduced-motion:reduce){.bcar-slide,.bcar-slide img{transition:none}}
 @media(max-width:900px){.bh2{grid-template-columns:1fr;gap:30px}.bh2-facts{grid-template-columns:1fr}.bh2-nums{grid-template-columns:1fr 1fr}.bh.v2{padding:104px 0 30px}.ba-grid.has-img .bcar{position:static}}
 @media(max-width:600px){.bh2-facts div,.bh2-nums div{padding:16px}}
+
+/* Brands whose story is not written yet: listed, not linked. */
+nav .l .dd .menu.acc .acc-list .soon{display:block;padding:8px 12px;font-size:14px;color:var(--slate);cursor:default}
+nav .l .dd .menu.acc .acc-list .soon small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#A5874A;margin-left:6px}
+.mb-item.soon{opacity:.6;cursor:default}
+.mb-item.soon small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#A5874A;margin-left:6px}

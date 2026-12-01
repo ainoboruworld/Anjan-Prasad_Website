@@ -84,14 +84,14 @@ export const AREA_NOTES: Record<string, AreaNote> = {
   hr: {
     question: "Who on your team would you re-hire tomorrow without hesitation, and who would you not?",
     why: "The honest answer tells you where your real problem is. It is almost never a hiring problem; it is a decision the founder is postponing.",
-    caseSlug: "case-study-fortune-500-conglomerate",
-    caseLine: "Changing how a large organisation worked without changing who worked there.",
+    caseSlug: "case-study-ev-launch",
+    caseLine: "Powering the digital launch behind 5,000 EV bookings in 4 days.",
   },
   technology: {
     question: "What would break first if your customers doubled next quarter?",
     why: "Technology decisions should be made against a growth number, not a wish list. Name the bottleneck and the roadmap writes itself.",
-    caseSlug: "case-study-fortune-500-conglomerate",
-    caseLine: "Transforming the digital experience of a Fortune 500 conglomerate.",
+    caseSlug: "case-study-ev-launch",
+    caseLine: "Powering the digital launch behind 5,000 EV bookings in 4 days.",
   },
   "operational efficiency": {
     question: "Where does work wait? Not where it's slow, where it sits.",
