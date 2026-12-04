@@ -3,6 +3,7 @@ import { TrustWall } from "@/components/home/TrustWall";
 import { CasesRow } from "@/components/home/CasesRow";
 import { RecordBand } from "@/components/home/RecordBand";
 import { AboutIntro } from "@/components/home/AboutIntro";
+import { WhoFor } from "@/components/home/WhoFor";
 import { Journey } from "@/components/shared/Journey";
 import { LifeStrip } from "@/components/shared/LifeStrip";
 import { Wheel } from "@/components/home/Wheel";
@@ -54,6 +55,7 @@ export default async function HomePage() {
       <CasesRow sec={sec["home-cases"]} cases={all.filter((a) => a.caseStudy)} />
       <RecordBand sec={sec["home-record"]} />
       <AboutIntro sec={sec["home-about"]} />
+      <WhoFor sec={sec["home-who"]} />
       {!sec["home-journey"]?.hidden && (
         <Journey
           items={sec["home-journey"]?.items}
