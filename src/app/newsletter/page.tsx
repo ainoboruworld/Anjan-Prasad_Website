@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Signature } from "@/components/ui/Signature";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "The weekly letter",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function NewsletterPage() {
   return (
     <main className="pg on" data-p="newsletter" id="main">
+      <WebPageSchema path="/newsletter" name="The weekly letter" description="The weekly letter from Anjan Prasad on starting, running and growing a business. One email a week, and you can unsubscribe at any time." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">The weekly letter</span>

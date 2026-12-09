@@ -8,6 +8,7 @@ import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { MENTORSHIP_FAQS } from "@/lib/data/faqs";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
 const DIFF = [
@@ -67,6 +68,7 @@ export default async function MentorshipPage() {
   const h1 = secHeading(hero, { plain: "A seat at your table, ", em: "for the whole journey." });
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/mentorship" name="Mentorship" description="Long-term mentorship for a small number of early-stage founders. Anjan Prasad takes a seat at your table for the journey, sometimes with equity, always with skin in the game." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">{hero?.label ?? "Programs · Mentorship"}</span>

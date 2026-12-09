@@ -8,6 +8,7 @@ import { Diagnosis } from "@/components/consultation/Diagnosis";
 import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { ADVISORY_FAQS } from "@/lib/data/faqs";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
 const WHO = [
@@ -77,6 +78,7 @@ export default async function BusinessAdvisoryPage({
 
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/business-advisory" name="Business Advisory" description="Clear decisions for founders who are building for the long run. Business advisory and one-to-one consulting with Anjan Prasad, from a single session to an ongoing seat at your table." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">{hero?.label ?? "Programs · Business Advisory"}</span>

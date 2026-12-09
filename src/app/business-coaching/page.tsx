@@ -3,6 +3,7 @@ import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "Business Coaching",
@@ -36,6 +37,7 @@ const RECEIVE = [
 export default function BusinessCoachingPage() {
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/business-coaching" name="Business Coaching" description="One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">Programs · Business Coaching</span>

@@ -8,6 +8,7 @@ import { Cta } from "@/components/ui/Cta";
 import { QuoteSlideshow } from "@/components/about/QuoteSlideshow";
 import { SecHead } from "@/components/shared/SecHead";
 import { getQuotes, getSections, splitEm, pageMetadata } from "@/lib/sanity";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export async function generateMetadata(): Promise<Metadata> {
   const m = await pageMetadata('About', {
@@ -79,6 +80,7 @@ export default async function AboutPage() {
   const beliefs = sec["about-beliefs"]?.items?.filter((b) => b.title && b.text);
   return (
     <main className="pg on" data-p="about" id="main">
+      <WebPageSchema path="/about" name="About" description="Hi, I'm Anjan. From Accenture and global agencies to founding Noboru World, Lushful and Filing Buddy: the long version of how I got here." />
       <header className="abz">
         <div className="wrap">
           <div className="abz-ph">

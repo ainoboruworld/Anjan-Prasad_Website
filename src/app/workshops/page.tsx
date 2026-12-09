@@ -3,6 +3,7 @@ import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { SpeakingForm } from "@/components/forms/SpeakingForm";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "Business Workshops",
@@ -37,6 +38,7 @@ const RECEIVE = [
 export default function WorkshopsPage() {
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/workshops" name="Business Workshops" description="Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business. " />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">Programs · Business Workshops</span>

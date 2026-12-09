@@ -80,3 +80,23 @@ export const SPEAKING_FAQS: Faq[] = [
     a: "Use the invitation form with the format, audience and date you have in mind. He reads every invitation himself and replies within five working days.",
   },
 ];
+
+/** Knowledge Hub: questions about the articles, PDFs and the weekly letter. */
+export const KNOWLEDGE_FAQS: Faq[] = [
+  {
+    q: "What is the Knowledge Hub?",
+    a: "Articles and case studies by Anjan Prasad on building and running businesses, from first ideas to growth decisions. Each piece is written to be used, not skimmed.",
+  },
+  {
+    q: "Can I save an article as a PDF?",
+    a: "Yes. Open any article and use \"Keep this one\" to save it as a clean PDF from your browser's print dialog. Images are included.",
+  },
+  {
+    q: "Can I get an article by email?",
+    a: "Yes. Enter your name and email on the article page and the article is emailed to you. The same address is added to the weekly letter, and you can unsubscribe from any email.",
+  },
+  {
+    q: "What is the weekly letter?",
+    a: "A short letter from Anjan Prasad on starting, running and growing a business. You can subscribe on the newsletter page, and unsubscribe from any email at any time.",
+  },
+];

@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Cta } from "@/components/ui/Cta";
 import { HubExplorer } from "@/components/knowledge/HubExplorer";
 import { getArticles } from "@/lib/sanity";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
+import { Faq } from "@/components/seo/Faq";
+import { KNOWLEDGE_FAQS } from "@/lib/data/faqs";
 
 export const metadata: Metadata = {
   title: "Knowledge Hub — Playbooks & field notes",
@@ -21,7 +24,18 @@ export default async function KnowledgeHubPage({
 
   return (
     <main className="pg on" data-p="knowledge" id="main">
+      <WebPageSchema path="/knowledge-hub" name="Knowledge Hub \u2014 Playbooks & field notes" description="How profitable businesses are actually built, written to be used, not skimmed. Articles and case studies by Anjan Prasad." />
       <HubExplorer articles={articles} initialCategory={cat} />
+
+      <Faq
+        items={KNOWLEDGE_FAQS}
+        label="Questions about the hub"
+        title={
+          <>
+            Before you <em>read on.</em>
+          </>
+        }
+      />
 
       <section className="ask">
         <div className="wrap">

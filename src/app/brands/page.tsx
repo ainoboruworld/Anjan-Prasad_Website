@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getBrandCatalog, type Brand } from "@/lib/brands";
 import { sized } from "@/lib/sanity-image";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const revalidate = 300;
 
@@ -27,6 +28,7 @@ export default async function BrandsPage() {
   const cats = await getBrandCatalog();
   return (
     <main className="pg on" id="main" data-p="brands">
+      <WebPageSchema path="/brands" name="Brands \u2014 built, led and advised" description="The businesses Anjan Prasad has founded, runs and advised: Noboru World, Lushful, Filing Buddy and more. One page on each, with what was done and what it produced." />
       <section className="bri">
         <div className="aw">
           <span className="lab">Brands</span>

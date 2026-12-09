@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/data/site";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main className="pg on" id="main">
+      <WebPageSchema path="/terms" name="Terms & Conditions" description="The terms for using anjanprasad.com and for the programmes, workshops and content offered on it." />
       <div className="legal">
         <span className="lab">Legal</span>
         <h1>Terms &amp; Conditions</h1>
