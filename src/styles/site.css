@@ -3042,3 +3042,8 @@ nav .l .dd.open .menu{opacity:1;pointer-events:auto;transform:none}
 .trust4 .ven-mq .mq li{min-width:0}
 .trust4 .ven-mq .vc2{min-width:0!important;width:100%!important;flex:none!important}
 @media(max-width:900px){.trust4 .ven-mq .mq{grid-template-columns:repeat(2,1fr)}}
+
+/* Article summary: "In short" box above the body. */
+.art .abs{margin:8px 0 34px;padding:22px 26px;border-left:2px solid var(--gold);background:var(--mist);border-radius:0 12px 12px 0}
+.art .abs .lab{display:block;margin-bottom:8px}
+.art .abs p{font:400 18px/1.6 var(--font-serif);color:var(--navy);margin:0}

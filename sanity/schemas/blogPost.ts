@@ -37,6 +37,30 @@ export const blogPost = defineType({
     defineField({ name: "readTime", title: "Read time (minutes)", type: "number" }),
     defineField({ name: "excerpt", title: "Excerpt", type: "text", rows: 3 }),
     defineField({
+      name: "summary",
+      title: "In short (summary)",
+      type: "text",
+      rows: 3,
+      description: "Two or three sentences a reader can take in at a glance. Written by hand, shown above the article. Leave empty to hide it.",
+    }),
+    defineField({
+      name: "faqs",
+      title: "Questions and answers",
+      type: "array",
+      description: "Add as many questions as you need. They appear under the article and are marked up for search engines.",
+      of: [
+        {
+          type: "object",
+          name: "faqItem",
+          fields: [
+            defineField({ name: "question", title: "Question", type: "string", validation: (r) => r.required() }),
+            defineField({ name: "answer", title: "Answer", type: "text", rows: 3, validation: (r) => r.required() }),
+          ],
+          preview: { select: { title: "question" } },
+        },
+      ],
+    }),
+    defineField({
       name: "featuredImage",
       title: "Featured image — banner (1600 × 700)",
       type: "image",

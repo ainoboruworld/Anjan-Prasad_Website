@@ -67,6 +67,10 @@ export interface Article {
   excerpt: string;
   /** Search-result description; falls back to the excerpt when absent. */
   metaDescription?: string;
+  /** "In short": two or three sentences a reader can take in at a glance. */
+  summary?: string;
+  /** Questions and answers shown under the article; add as many as needed. */
+  faqs?: { q: string; a: string }[];
   image: string;
   /** Kicker shown on the article banner. */
   kicker: string;
@@ -90,6 +94,13 @@ export const ARTICLES: Article[] = [
     excerpt: "9× revenue growth in 12 months, +300% daily leads.",
     image: "/images/life-1.jpg",
     kicker: "Case Studies",
+    summary: "What made it work: paid search and social aimed at people looking for a specific treatment, tuned city by city, with real doctors in the creative. Cost per customer fell as the spend became more precise.",
+    faqs: [
+      { q: "What did Assure need first?", a: "Patient demand that could keep pace with its expansion, with inquiries growing faster than ad spend." },
+      { q: "Why focus on treatment searches?", a: "In healthcare every wrong click is expensive. People searching for a specific treatment are close to booking, so the spend goes to them rather than to general awareness." },
+      { q: "What role did proof play?", a: "Campaigns featured real doctors and real outcomes, because in healthcare proof converts better than creative." },
+      { q: "What came out of the growth?", a: "Expansion to 13 outlets and a ₹15 Cr raise, alongside a 55% fall in cost per customer." },
+    ],
     caseStudy: {
       sector: "Healthcare",
       client: "Assure Clinic",
@@ -156,6 +167,13 @@ export const ARTICLES: Article[] = [
     metaDescription: "How a digital launch behind 5,000 EV bookings in four days was built: 9× return on ad spend and 62% lower cost per lead.",
     image: "/images/life-3.jpg",
     kicker: "Case Studies",
+    summary: "What made it work: a booking platform built around one job, with a deposit taken in minutes, and campaigns sequenced from awareness to booking, with conversion work on every step.",
+    faqs: [
+      { q: "What was the hardest part?", a: "There was no brand, no bookings platform, no existing demand and a fixed launch date. Identity to checkout had to be built and filled within one run-up." },
+      { q: "Why was the booking platform built around one job?", a: "It takes a deposit in minutes. In a new category, reducing friction converted better than raising volume." },
+      { q: "What did the launch prove?", a: "Early proof of demand. The company went on to attract a $50M strategic investment." },
+      { q: "What is the main lesson?", a: "A launch is a system. Brand, platform and campaigns fail separately and win together." },
+    ],
     caseStudy: {
       sector: "Electric mobility",
       client: "EV launch",
@@ -220,6 +238,13 @@ export const ARTICLES: Article[] = [
     excerpt: "₹20L+ monthly revenue, +446% monthly orders.",
     image: "/images/life-1.jpg",
     kicker: "Case Studies",
+    summary: "What made it work: a website and apps built for reorders, every marketing channel required to pay its way, and retention handled in operations and CRM.",
+    faqs: [
+      { q: "Why is D2C food hard?", a: "It is a margin game against much larger players. A new brand has to win trust on the first order and make money on the repeat." },
+      { q: "What was the approach to repeat orders?", a: "The website and apps were built for reorders, and the CRM and operations were set up to support retention." },
+      { q: "Which channels were used?", a: "Search, social, email and WhatsApp, each judged on whether it paid its way." },
+      { q: "What changed in the numbers?", a: "Monthly orders rose 446%, average order value rose 87%, and 57% of customers came back." },
+    ],
     caseStudy: {
       sector: "D2C",
       client: "Lushful",
