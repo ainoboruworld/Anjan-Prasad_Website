@@ -34,6 +34,9 @@ export const NAV: NavItem[] = [
     href: "/business-advisory",
     children: [
       { label: "Business Advisory & Consultation", href: "/business-advisory" },
+      { label: "Business Coaching", href: "/business-coaching" },
+      { label: "Business Mentorship", href: "/mentorship" },
+      { label: "Business Workshops", href: "/workshops" },
     ],
   },
   {

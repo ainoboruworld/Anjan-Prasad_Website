@@ -7,13 +7,12 @@ import { ServiceSchema } from "@/components/seo/ServiceSchema";
 export const metadata: Metadata = {
   title: "Business Workshops",
   description:
-    "Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business. ₹199 per workshop.",
+    "Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business. ",
   alternates: { canonical: "/workshops" },
 };
 
 const DETAILS = [
   { n: "01", h: "Live online group workshop", p: "Duration 60–90 minutes, with live Q&A." },
-  { n: "02", h: "₹199 per workshop", p: "One workshop, one price." },
   {
     n: "03",
     h: "Who it is for",
@@ -46,7 +45,7 @@ export default function WorkshopsPage() {
           </h1>
           <p>
             Live online group workshops for people working a job, aspiring entrepreneurs and anyone planning to start their
-            own business. 60–90 minutes, ₹199 per workshop.
+            own business. 60–90 minutes.
           </p>
           <Cta href="#apply">Ask about a workshop</Cta>
         </div>
@@ -134,7 +133,7 @@ export default function WorkshopsPage() {
       <ServiceSchema
         name="Business Workshops"
         path="/workshops"
-        description="Live online business workshops of 60 to 90 minutes for people starting or growing a business in India: ₹199 per workshop."
+        description="Live online business workshops of 60 to 90 minutes for people starting or growing a business in India."
       />
     </main>
   );

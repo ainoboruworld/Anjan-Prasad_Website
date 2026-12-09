@@ -27,8 +27,26 @@ export function ArticleActions({ slug, title }: { slug: string; title: string })
   });
   const emailError = formState.errors.email?.message;
 
-  const print = () => {
+  const print = async () => {
     document.title = `${title} — Anjan Prasad`;
+    // Lazy images below the fold are not loaded yet, so the PDF would show
+    // empty frames. Load every article image first, then print.
+    const imgs = Array.from(document.querySelectorAll<HTMLImageElement>(".art img"));
+    imgs.forEach((img) => {
+      img.loading = "eager";
+    });
+    await Promise.all(
+      imgs.map(
+        (img) =>
+          new Promise<void>((resolve) => {
+            if (img.complete) return resolve();
+            img.addEventListener("load", () => resolve(), { once: true });
+            img.addEventListener("error", () => resolve(), { once: true });
+            // Never hang the print dialog on a slow or blocked image.
+            setTimeout(() => resolve(), 6000);
+          })
+      )
+    );
     window.print();
   };
 
