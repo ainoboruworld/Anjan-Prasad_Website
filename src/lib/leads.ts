@@ -29,6 +29,8 @@ const KIND_LABEL: Record<LeadRequest["kind"], string> = {
   mentorship: "mentorship application",
   speaking: "speaking invitation",
   contact: "contact message",
+  coaching: "coaching application",
+  workshop: "workshop seat request",
 };
 
 function flatten(input: LeadRequest): Record<string, string | undefined> {
@@ -72,6 +74,26 @@ function flatten(input: LeadRequest): Record<string, string | undefined> {
       };
     case "contact":
       return { Name: v.name, Email: v.email, Reason: v.reason, Message: v.message, Page: input.sourcePage };
+    case "coaching":
+      return {
+        Name: v.name,
+        Email: v.email,
+        Phone: v.phone,
+        "Where they are": v.identity,
+        "What they want to build": v.build,
+        "Already tried": v.tried,
+        "Heard about me via": v.heardFrom,
+        Page: input.sourcePage,
+      };
+    case "workshop":
+      return {
+        Name: v.name,
+        Email: v.email,
+        Phone: v.phone,
+        "Heard about me via": v.heardFrom,
+        "Idea in one line": v.idea,
+        Page: input.sourcePage,
+      };
   }
 }
 
@@ -111,14 +133,14 @@ export async function processLead(input: LeadRequest): Promise<{ stored: boolean
   // Speaking invitations are not sales conversations; everyone else joins
   // the short follow-up journey.
   if (input.kind !== "speaking") {
-    const v = input.values as { area?: string; stage?: string; identity?: string; company?: string; decision?: string; message?: string };
+    const v = input.values as { area?: string; stage?: string; identity?: string; company?: string; decision?: string; message?: string; build?: string; idea?: string };
     void enrol(email, name, "lead", {
       kind: input.kind,
       area: v.area,
       stage: v.stage,
       identity: v.identity,
       company: v.company,
-      decision: v.decision ?? v.message,
+      decision: v.decision ?? v.message ?? v.build ?? v.idea,
     });
   }
 

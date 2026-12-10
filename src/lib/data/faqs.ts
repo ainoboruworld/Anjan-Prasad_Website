@@ -82,6 +82,23 @@ export const SPEAKING_FAQS: Faq[] = [
 ];
 
 /** Knowledge Hub: questions about the articles, PDFs and the weekly letter. */
+export const COACHING_FAQS: Faq[] = [
+  {
+    q: "I do not have a business yet. Can I still join?",
+    a: "Yes. Most people join with an idea, not a company. The first four weeks are built for that.",
+  },
+  { q: "How much time do I need each week?", a: "One hour with me, plus 6 to 8 hours of work on your business." },
+  {
+    q: "What does it cost?",
+    a: "I share the investment on our first call, once we both know it is a fit. Nothing is paid before that.",
+  },
+  {
+    q: "What if I am not ready after the first call?",
+    a: "Then I will tell you, and point you to the Clarity Session or the Founder’s Evening instead.",
+  },
+  { q: "Is it online?", a: "Yes, every call is online, so you can join from anywhere." },
+];
+
 export const KNOWLEDGE_FAQS: Faq[] = [
   {
     q: "What is the Knowledge Hub?",

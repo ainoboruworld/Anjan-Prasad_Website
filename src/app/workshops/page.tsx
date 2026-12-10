@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
-import { SpeakingForm } from "@/components/forms/SpeakingForm";
+import { WorkshopForm } from "@/components/forms/WorkshopForm";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
+import { getSections, secHeading, splitEm } from "@/lib/sanity";
+import { PAGE_TEXT, WORKSHOP_DETAILS, WORKSHOP_TOPICS, WORKSHOP_RECEIVE, WORKSHOP_PARTS, listFrom } from "@/lib/data/programmes";
 
 export const metadata: Metadata = {
   title: "Business Workshops",
@@ -12,30 +14,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/workshops" },
 };
 
-const DETAILS = [
-  { n: "01", h: "Live online group workshop", p: "Duration 60–90 minutes, with live Q&A." },
-  {
-    n: "03",
-    h: "Who it is for",
-    p: "People currently working a job, aspiring entrepreneurs, and anyone who wants to start their own business.",
-  },
-];
+/** Business workshops: text and lists are editable in Sanity; built-in copy is the fallback. */
+export default async function WorkshopsPage() {
+  const sec = await getSections();
+  const hero = sec["workshops-hero"];
+  const heroHead = secHeading(hero, splitEm(PAGE_TEXT.workshopsHero.heading));
+  const parts = sec["workshops-parts"];
+  const partsHead = secHeading(parts, splitEm(PAGE_TEXT.workshopsParts.heading));
+  const details = sec["workshops-details"];
+  const detHead = secHeading(details, splitEm(PAGE_TEXT.workshopsDetails.heading));
+  const topics = sec["workshops-topics"];
+  const topHead = secHeading(topics, splitEm(PAGE_TEXT.workshopsTopics.heading));
+  const receive = sec["workshops-receive"];
+  const rcHead = secHeading(receive, splitEm(PAGE_TEXT.workshopsReceive.heading));
+  const enquire = sec["workshops-enquire"];
+  const enHead = secHeading(enquire, splitEm(PAGE_TEXT.workshopsEnquire.heading));
 
-const TOPICS = [
-  { n: "01", h: "How to Start a Business from Scratch", p: "A step-by-step understanding of starting and setting up a business." },
-  { n: "02", h: "How to Build and Grow a Business", p: "A step-by-step understanding of building and growing a business." },
-];
-
-const RECEIVE = [
-  "Practical business knowledge",
-  "Step-by-step guidance",
-  "Real business examples and case studies",
-  "Live Q&A",
-  "Workshop notes and key takeaways",
-];
-
-/** Business workshops: the programme as published; the copy can move to Sanity like the others. */
-export default function WorkshopsPage() {
   return (
     <main className="pg on" data-p="advisory" id="main">
       <WebPageSchema path="/workshops" name="Business Workshops" description="Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business. " />
@@ -43,93 +37,126 @@ export default function WorkshopsPage() {
         <div className="wrap">
           <span className="lab">Programs · Business Workshops</span>
           <h1>
-            Start or grow a business, <em>step by step.</em>
+            {heroHead.plain}
+            {heroHead.em && <em>{heroHead.em}</em>}
           </h1>
-          <p>
-            Live online group workshops for people working a job, aspiring entrepreneurs and anyone planning to start their
-            own business. 60–90 minutes.
-          </p>
-          <Cta href="#apply">Ask about a workshop</Cta>
+          <p>{hero?.body ?? PAGE_TEXT.workshopsHero.body}</p>
+          <Cta href="#apply">Reserve a seat</Cta>
+          <p className="lab">Live online · 60 to 90 minutes · Small on purpose</p>
         </div>
       </header>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Details</span>
-              <h2>
-                Built for <em>the room.</em>
-              </h2>
+      {!parts?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">The session</span>
+                <h2>
+                  {partsHead.plain}
+                  {partsHead.em && <em>{partsHead.em}</em>}
+                </h2>
+              </div>
+            </div>
+            <div className="c3 plain">
+              {listFrom(parts, WORKSHOP_PARTS).map((f) => (
+                <div key={f.title}>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
             </div>
           </div>
-          <div className="c3 plain">
-            {DETAILS.map((f) => (
-              <div key={f.n}>
-                <span className="lab">{f.n}</span>
-                <h3>{f.h}</h3>
-                <p>{f.p}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Workshop topics</span>
-              <h2>
-                Two <em>questions.</em>
-              </h2>
+      {!details?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Details</span>
+                <h2>
+                  {detHead.plain}
+                  {detHead.em && <em>{detHead.em}</em>}
+                </h2>
+              </div>
+            </div>
+            <div className="c3 plain">
+              {listFrom(details, WORKSHOP_DETAILS).map((f, i) => (
+                <div key={f.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
             </div>
           </div>
-          <div className="c3 plain">
-            {TOPICS.map((f) => (
-              <div key={f.n}>
-                <span className="lab">{f.n}</span>
-                <h3>{f.h}</h3>
-                <p>{f.p}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">What participants receive</span>
-              <h2>
-                Something you can <em>use on Monday.</em>
-              </h2>
+      {!topics?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Workshop topics</span>
+                <h2>
+                  {topHead.plain}
+                  {topHead.em && <em>{topHead.em}</em>}
+                </h2>
+              </div>
+            </div>
+            <div className="c3 plain">
+              {listFrom(topics, WORKSHOP_TOPICS).map((f, i) => (
+                <div key={f.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
             </div>
           </div>
-          <div className="c3 plain">
-            {RECEIVE.map((item, i) => (
-              <div key={item}>
-                <span className="lab">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{item}</h3>
+        </section>
+      )}
+
+      {!receive?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">You take home</span>
+                <h2>
+                  {rcHead.plain}
+                  {rcHead.em && <em>{rcHead.em}</em>}
+                </h2>
               </div>
-            ))}
+            </div>
+            <div className="c3 plain">
+              {listFrom(receive, WORKSHOP_RECEIVE).map((item, i) => (
+                <div key={item.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                </div>
+              ))}
+            </div>
+            <p>{receive?.body ?? PAGE_TEXT.workshopsReceive.body}</p>
           </div>
-          <p>Outcome: understand the fundamentals of starting or growing a business and the steps involved.</p>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="sec apply" id="apply">
         <div className="wrap">
           <div className="al">
             <span className="lab">Enquire</span>
             <h2>
-              Which workshop <em>would you like?</em>
+              {enHead.plain}
+              {enHead.em && <em>{enHead.em}</em>}
             </h2>
-            <p>Tell me which workshop you would like to attend and what you are doing now. I reply within five working days.</p>
+            <p>{enquire?.body ?? PAGE_TEXT.workshopsEnquire.body}</p>
             <Signature />
           </div>
-          <SpeakingForm />
+          <WorkshopForm />
         </div>
       </section>
       <ServiceSchema

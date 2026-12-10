@@ -1,9 +1,22 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
-import { ConsultationForm } from "@/components/forms/ConsultationForm";
+import { CoachingForm } from "@/components/forms/CoachingForm";
+import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
+import { getSections, secHeading, splitEm } from "@/lib/sanity";
+import { faqsFrom, COACHING_FAQS } from "@/lib/data/faqs";
+import {
+  PAGE_TEXT,
+  COACHING_FUNCTIONS,
+  COACHING_RECEIVE,
+  COACHING_FIT,
+  COACHING_NOT_FIT,
+  COACHING_STAGES,
+  COACHING_INCLUDED,
+  listFrom,
+} from "@/lib/data/programmes";
 
 export const metadata: Metadata = {
   title: "Business Coaching",
@@ -12,29 +25,35 @@ export const metadata: Metadata = {
   alternates: { canonical: "/business-coaching" },
 };
 
-const FUNCTIONS = [
-  { h: "Marketing", p: "Brand positioning, marketing strategy, customer acquisition and retention" },
-  { h: "Sales", p: "Sales strategy, lead management, conversions and customer retention" },
-  { h: "Revenue Optimisation", p: "Pricing, revenue models, profitability and new opportunities" },
-  { h: "Finance", p: "Financial planning, cash flow, budgeting and cost management" },
-  { h: "Human Resources", p: "Recruitment, team structure, performance and delegation" },
-  { h: "Operations", p: "Processes, workflow management and efficiency" },
-  { h: "Logistics & Supply Chain", p: "Procurement, inventory, vendors and distribution" },
-  { h: "Technology", p: "Technology adoption, automation and business tools" },
-];
+/** A section heading from Sanity, or the built-in heading, split at *asterisks*. */
+function Head({ sec, fallback, tag: Tag = "h2" }: { sec: Parameters<typeof secHeading>[0]; fallback: string; tag?: "h2" }) {
+  const h = secHeading(sec, splitEm(fallback));
+  return (
+    <Tag>
+      {h.plain}
+      {h.em && <em>{h.em}</em>}
+    </Tag>
+  );
+}
 
-const RECEIVE = [
-  "Initial business health assessment",
-  "Evaluation of the eight core business functions",
-  "Identification of areas for improvement",
-  "Weekly one-to-one coaching",
-  "Action points and accountability",
-  "Progress reviews",
-  "Final 90-day business growth roadmap",
-];
+/** Business coaching: text and lists are editable in Sanity; built-in copy is the fallback. */
+export default async function BusinessCoachingPage() {
+  const sec = await getSections();
+  const hero = sec["coaching-hero"];
+  const heroHead = secHeading(hero, splitEm(PAGE_TEXT.coachingHero.heading));
+  const fit = sec["coaching-fit"];
+  const notFit = sec["coaching-notfit"];
+  const stages = sec["coaching-stages"];
+  const included = sec["coaching-included"];
+  const coach = sec["coaching-coach"];
+  const functions = sec["coaching-functions"];
+  const receive = sec["coaching-receive"];
+  const terms = sec["coaching-terms"];
+  const apply = sec["coaching-apply"];
+  const fnItems = listFrom(functions, COACHING_FUNCTIONS);
+  const rcItems = listFrom(receive, COACHING_RECEIVE);
+  const apHead = secHeading(apply, splitEm(PAGE_TEXT.coachingApply.heading));
 
-/** Business coaching: the programme as published; the copy can move to Sanity like the others. */
-export default function BusinessCoachingPage() {
   return (
     <main className="pg on" data-p="advisory" id="main">
       <WebPageSchema path="/business-coaching" name="Business Coaching" description="One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." />
@@ -42,96 +61,178 @@ export default function BusinessCoachingPage() {
         <div className="wrap">
           <span className="lab">Programs · Business Coaching</span>
           <h1>
-            Structured guidance, <em>week by week.</em>
+            {heroHead.plain}
+            {heroHead.em && <em>{heroHead.em}</em>}
           </h1>
-          <p>
-            One-to-one coaching for aspiring entrepreneurs and business owners who want to build, manage and improve their
-            business on a clear plan.
-          </p>
-          <Cta href="#apply">Ask about coaching</Cta>
+          <p>{hero?.body ?? PAGE_TEXT.coachingHero.body}</p>
+          <Cta href="#apply">Apply for the next cohort</Cta>
+          <p className="lab">12 weeks · one to one · Six seats a quarter</p>
         </div>
       </header>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Terms</span>
-              <h2>
-                Clear <em>terms.</em>
-              </h2>
-            </div>
-          </div>
-          <p>
-            A 30-day money-back guarantee applies to programmes booked for a minimum of 12 weeks, subject to terms and
-            conditions.
-          </p>
-        </div>
-      </section>
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Eight core functions</span>
-              <h2>
-                Reviewed <em>together.</em>
-              </h2>
-              <p>
-                Depending on the business, some areas need more attention than others. The programme does not follow a
-                fixed checklist for every business.
-              </p>
-            </div>
-          </div>
-          <div className="c3 plain">
-            {FUNCTIONS.map((f, i) => (
-              <div key={f.h}>
-                <span className="lab">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{f.h}</h3>
-                <p>{f.p}</p>
+      {!fit?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Is this you</span>
+                <Head sec={fit} fallback={PAGE_TEXT.coachingFit.heading} />
+                <p>{fit?.body ?? PAGE_TEXT.coachingFit.body}</p>
               </div>
-            ))}
+            </div>
+            <div className="c3 plain">
+              <div>
+                <span className="lab">This is for you if</span>
+                {listFrom(fit, COACHING_FIT).map((f) => (
+                  <h3 key={f.title}>{f.title}</h3>
+                ))}
+              </div>
+              <div>
+                <span className="lab">It is not for you if</span>
+                {listFrom(notFit, COACHING_NOT_FIT).map((f) => (
+                  <h3 key={f.title}>{f.title}</h3>
+                ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">What you receive</span>
-              <h2>
-                Every <em>session counts.</em>
-              </h2>
+      {!stages?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">The 12 weeks</span>
+                <Head sec={stages} fallback={PAGE_TEXT.coachingStages.heading} />
+                <p>{stages?.body ?? PAGE_TEXT.coachingStages.body}</p>
+              </div>
+            </div>
+            <div className="c3 plain">
+              {listFrom(stages, COACHING_STAGES).map((f) => (
+                <div key={f.title}>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
             </div>
           </div>
-          <div className="c3 plain">
-            {RECEIVE.map((item, i) => (
-              <div key={item}>
-                <span className="lab">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{item}</h3>
+        </section>
+      )}
+
+      {!included?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">What you get</span>
+                <Head sec={included} fallback={PAGE_TEXT.coachingIncluded.heading} />
               </div>
-            ))}
+            </div>
+            <div className="c3 plain">
+              {listFrom(included, COACHING_INCLUDED).map((f, i) => (
+                <div key={f.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
+            </div>
           </div>
-          <p>
-            Outcome: a stronger business structure, better decision-making and a clear direction for growth.
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {!coach?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Your coach</span>
+                <Head sec={coach} fallback={PAGE_TEXT.coachingCoach.heading} />
+              </div>
+            </div>
+            <p>{coach?.body ?? PAGE_TEXT.coachingCoach.body}</p>
+          </div>
+        </section>
+      )}
+
+      {!receive?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">What you receive</span>
+                <Head sec={receive} fallback={PAGE_TEXT.coachingReceive.heading} />
+              </div>
+            </div>
+            <div className="c3 plain">
+              {rcItems.map((item, i) => (
+                <div key={item.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                </div>
+              ))}
+            </div>
+            <p>{receive?.body ?? PAGE_TEXT.coachingReceive.body}</p>
+          </div>
+        </section>
+      )}
+
+      {!functions?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Eight core functions</span>
+                <Head sec={functions} fallback={PAGE_TEXT.coachingFunctions.heading} />
+                <p>{functions?.body ?? PAGE_TEXT.coachingFunctions.body}</p>
+              </div>
+            </div>
+            <div className="c3 plain">
+              {fnItems.map((f, i) => (
+                <div key={f.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {!terms?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Terms</span>
+                <Head sec={terms} fallback={PAGE_TEXT.coachingTerms.heading} />
+              </div>
+            </div>
+            <p>{terms?.body ?? PAGE_TEXT.coachingTerms.body}</p>
+          </div>
+        </section>
+      )}
+
+      <Faq
+        items={faqsFrom(sec["coaching-faq"], COACHING_FAQS)}
+        label="Before you apply"
+        title={<>Questions founders <em>ask first.</em></>}
+      />
 
       <section className="sec apply" id="apply">
         <div className="wrap">
           <div className="al">
             <span className="lab">Start here</span>
             <h2>
-              Tell me where the <em>business is.</em>
+              {apHead.plain}
+              {apHead.em && <em>{apHead.em}</em>}
             </h2>
-            <p>
-              Your business or idea, how long you have been operating, your biggest challenges, and what you want to achieve
-              in the next 12 weeks. I reply myself within 3&ndash;4 working days.
-            </p>
+            <p>{apply?.body ?? PAGE_TEXT.coachingApply.body}</p>
             <Signature />
           </div>
-          <ConsultationForm kind="consultation" />
+          <CoachingForm />
         </div>
       </section>
       <ServiceSchema
