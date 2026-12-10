@@ -7,7 +7,7 @@ import { Signature } from "@/components/ui/Signature";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
-import { MENTORSHIP_FAQS } from "@/lib/data/faqs";
+import { MENTORSHIP_FAQS, faqsFrom } from "@/lib/data/faqs";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
@@ -152,7 +152,7 @@ export default async function MentorshipPage() {
       )}
 
       <Faq
-        items={MENTORSHIP_FAQS}
+        items={faqsFrom(sec["mentorship-faq"], MENTORSHIP_FAQS)}
         title={
           <>
             What founders ask <em>before they apply.</em>

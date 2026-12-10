@@ -6,6 +6,12 @@ import { TESTIMONIALS, JOURNEY, LIFE_PHOTOS } from "@/lib/data/site";
 import { AREAS } from "@/lib/data/areas";
 import { VENTURES, COMPANIES_ADVISED, CAREER, FACULTY, logoSrc } from "@/lib/data/brands";
 import { BRAND_PAGES, brandLogo } from "@/lib/data/brandPages";
+import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, type Faq } from "@/lib/data/faqs";
+
+/** An FAQ list as an editable section: each question is an item (title = question, text = answer). */
+function faqSection(key: string, page: string, heading: string, faqs: Faq[]) {
+  return { key, page, sectionTitle: "FAQ", label: "Questions", heading, items: faqs.map((f) => ({ title: f.q, text: f.a })) };
+}
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -328,6 +334,10 @@ const SECTIONS: SeedSection[] = [
       { title: "Conferences and corporate events", text: "Keynotes and fireside chats on strategy, profitability and operating discipline, sized to the room and the hour." },
     ],
   },
+  faqSection("advisory-faq", "Business Advisory", "Questions founders ask", ADVISORY_FAQS),
+  faqSection("mentorship-faq", "Mentorship", "Questions before you apply", MENTORSHIP_FAQS),
+  faqSection("speaking-faq", "Speaker", "Questions about speaking", SPEAKING_FAQS),
+  faqSection("knowledge-faq", "Knowledge Hub", "Questions about the hub", KNOWLEDGE_FAQS),
   {
     key: "advisory-hero",
     page: "Business Advisory",
