@@ -100,3 +100,18 @@ export const KNOWLEDGE_FAQS: Faq[] = [
     a: "A short letter from Anjan Prasad on starting, running and growing a business. You can subscribe on the newsletter page, and unsubscribe from any email at any time.",
   },
 ];
+
+/**
+ * FAQ list from a Sanity section: each item's title is the question and its
+ * text is the answer. The built-in list shows when the section is empty.
+ */
+export function faqsFrom(
+  sec: { hidden?: boolean; items?: { title?: string; text?: string }[] } | undefined,
+  fallback: Faq[]
+): Faq[] {
+  if (sec?.hidden) return [];
+  const cms = (sec?.items ?? [])
+    .filter((x) => x.title?.trim() && x.text?.trim())
+    .map((x) => ({ q: x.title!.trim(), a: x.text!.trim() }));
+  return cms.length ? cms : fallback;
+}

@@ -6,7 +6,7 @@ import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { SpeakingForm } from "@/components/forms/SpeakingForm";
 import { Faq } from "@/components/seo/Faq";
-import { SPEAKING_FAQS } from "@/lib/data/faqs";
+import { SPEAKING_FAQS, faqsFrom } from "@/lib/data/faqs";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
@@ -164,7 +164,7 @@ export default async function SpeakingPage() {
         </div>
       </section>
       <Faq
-        items={SPEAKING_FAQS}
+        items={faqsFrom(sec["speaking-faq"], SPEAKING_FAQS)}
         label="Before you invite"
         title={
           <>

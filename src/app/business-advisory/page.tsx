@@ -7,7 +7,7 @@ import { Cta } from "@/components/ui/Cta";
 import { Diagnosis } from "@/components/consultation/Diagnosis";
 import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
-import { ADVISORY_FAQS } from "@/lib/data/faqs";
+import { ADVISORY_FAQS, faqsFrom } from "@/lib/data/faqs";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
@@ -229,7 +229,7 @@ export default async function BusinessAdvisoryPage({
       )}
 
       <Faq
-        items={ADVISORY_FAQS}
+        items={faqsFrom(sec["advisory-faq"], ADVISORY_FAQS)}
         title={
           <>
             Before you write in, <em>the honest answers.</em>

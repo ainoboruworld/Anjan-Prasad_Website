@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Cta } from "@/components/ui/Cta";
 import { HubExplorer } from "@/components/knowledge/HubExplorer";
-import { getArticles } from "@/lib/sanity";
+import { getArticles, getSections } from "@/lib/sanity";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
 import { Faq } from "@/components/seo/Faq";
-import { KNOWLEDGE_FAQS } from "@/lib/data/faqs";
+import { KNOWLEDGE_FAQS, faqsFrom } from "@/lib/data/faqs";
 
 export const metadata: Metadata = {
   title: "Knowledge Hub — Playbooks & field notes",
@@ -20,7 +20,7 @@ export default async function KnowledgeHubPage({
 }: {
   searchParams: Promise<{ cat?: string }>;
 }) {
-  const [{ cat }, articles] = await Promise.all([searchParams, getArticles()]);
+  const [{ cat }, articles, sec] = await Promise.all([searchParams, getArticles(), getSections()]);
 
   return (
     <main className="pg on" data-p="knowledge" id="main">
@@ -28,7 +28,7 @@ export default async function KnowledgeHubPage({
       <HubExplorer articles={articles} initialCategory={cat} />
 
       <Faq
-        items={KNOWLEDGE_FAQS}
+        items={faqsFrom(sec["knowledge-faq"], KNOWLEDGE_FAQS)}
         label="Questions about the hub"
         title={
           <>
