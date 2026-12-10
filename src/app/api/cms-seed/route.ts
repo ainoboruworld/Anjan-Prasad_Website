@@ -6,7 +6,7 @@ import { TESTIMONIALS, JOURNEY, LIFE_PHOTOS } from "@/lib/data/site";
 import { AREAS } from "@/lib/data/areas";
 import { VENTURES, COMPANIES_ADVISED, CAREER, FACULTY, logoSrc } from "@/lib/data/brands";
 import { BRAND_PAGES, brandLogo } from "@/lib/data/brandPages";
-import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, COACHING_FAQS, type Faq } from "@/lib/data/faqs";
+import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, COACHING_FAQS, WORKSHOP_FAQS, type Faq } from "@/lib/data/faqs";
 import {
   PAGE_TEXT,
   COACHING_FUNCTIONS,
@@ -381,6 +381,7 @@ const SECTIONS: SeedSection[] = [
   faqSection("advisory-faq", "Business Advisory", "Questions founders ask", ADVISORY_FAQS),
   faqSection("mentorship-faq", "Mentorship", "Questions before you apply", MENTORSHIP_FAQS),
   faqSection("coaching-faq", "Business Coaching", "Questions founders ask first", COACHING_FAQS),
+  faqSection("workshops-faq", "Business Workshops", "Questions about workshops", WORKSHOP_FAQS),
   faqSection("speaking-faq", "Speaker", "Questions about speaking", SPEAKING_FAQS),
   faqSection("knowledge-faq", "Knowledge Hub", "Questions about the hub", KNOWLEDGE_FAQS),
   {

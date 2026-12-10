@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { WorkshopForm } from "@/components/forms/WorkshopForm";
+import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
 import { getSections, secHeading, splitEm } from "@/lib/sanity";
+import { faqsFrom, WORKSHOP_FAQS } from "@/lib/data/faqs";
 import { PAGE_TEXT, WORKSHOP_DETAILS, WORKSHOP_TOPICS, WORKSHOP_RECEIVE, WORKSHOP_PARTS, listFrom } from "@/lib/data/programmes";
 
 export const metadata: Metadata = {
@@ -144,6 +146,12 @@ export default async function WorkshopsPage() {
           </div>
         </section>
       )}
+
+      <Faq
+        items={faqsFrom(sec["workshops-faq"], WORKSHOP_FAQS)}
+        label="Before you reserve"
+        title={<>Questions about <em>the workshops.</em></>}
+      />
 
       <section className="sec apply" id="apply">
         <div className="wrap">
