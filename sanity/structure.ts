@@ -1,7 +1,18 @@
 import type { StructureResolver } from "sanity/structure";
 import { apiVersion } from "./env";
 
-const PAGES = ["Home", "About", "Business Advisory", "Mentorship", "Speaker", "Contact"];
+const PAGES = [
+  "Home",
+  "About",
+  "Business Advisory",
+  "Business Coaching",
+  "Business Workshops",
+  "Mentorship",
+  "Speaker",
+  "Weekly letter",
+  "Knowledge Hub",
+  "Contact",
+];
 
 /**
  * Studio navigation, organized like a site map: Pages (each page's sections
