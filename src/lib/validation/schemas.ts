@@ -56,6 +56,28 @@ export const consultationSchema = z.object({
 });
 export type ConsultationValues = z.infer<typeof consultationSchema>;
 
+/* ── Business coaching application ──────────────────────────────────────── */
+export const coachingSchema = z.object({
+  name: nameField,
+  email: emailField,
+  phone: phoneRequired,
+  identity: z.enum(IDENTITIES),
+  build: z.string().trim().min(10, "Tell me a little about what you want to build"),
+  tried: z.string().trim().max(4000).optional().or(z.literal("")),
+  heardFrom: z.enum(HEARD_FROM),
+});
+export type CoachingValues = z.infer<typeof coachingSchema>;
+
+/* ── Workshop (Founder's Evening) seat request ───────────────────────────── */
+export const workshopSchema = z.object({
+  name: nameField,
+  email: emailField,
+  phone: phoneRequired,
+  heardFrom: z.enum(HEARD_FROM),
+  idea: z.string().trim().min(10, "Give me your idea in one line"),
+});
+export type WorkshopValues = z.infer<typeof workshopSchema>;
+
 /* ── Speaking invitation ────────────────────────────────────────────────── */
 export const ENGAGEMENTS = [
   "Podcast",
@@ -94,7 +116,7 @@ export const newsletterSchema = z.object({
 export type NewsletterValues = z.infer<typeof newsletterSchema>;
 
 /* ── API envelope ───────────────────────────────────────────────────────── */
-export const LEAD_KINDS = ["advisory", "consultation", "mentorship", "speaking", "contact"] as const;
+export const LEAD_KINDS = ["advisory", "consultation", "mentorship", "speaking", "contact", "coaching", "workshop"] as const;
 export type LeadKind = (typeof LEAD_KINDS)[number];
 
 export const leadRequestSchema = z.discriminatedUnion("kind", [
@@ -103,5 +125,7 @@ export const leadRequestSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("mentorship"), values: consultationSchema, sourcePage: z.string().optional() }),
   z.object({ kind: z.literal("speaking"), values: speakingSchema, sourcePage: z.string().optional() }),
   z.object({ kind: z.literal("contact"), values: contactSchema, sourcePage: z.string().optional() }),
+  z.object({ kind: z.literal("coaching"), values: coachingSchema, sourcePage: z.string().optional() }),
+  z.object({ kind: z.literal("workshop"), values: workshopSchema, sourcePage: z.string().optional() }),
 ]);
 export type LeadRequest = z.infer<typeof leadRequestSchema>;

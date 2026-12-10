@@ -33,7 +33,7 @@ export function adminNotification(kind: string, fields: Record<string, string | 
   return shell(`New ${kind}`, `<table style="border-collapse:collapse">${rows(fields)}</table>`);
 }
 
-type LeadKind = "advisory" | "consultation" | "mentorship" | "speaking" | "contact";
+type LeadKind = "advisory" | "consultation" | "mentorship" | "speaking" | "contact" | "coaching" | "workshop";
 
 /** The fields each form collects that are worth echoing back to the sender. */
 export type AutoReplyContext = {
@@ -47,6 +47,8 @@ export type AutoReplyContext = {
   reason?: string;
   message?: string;
   details?: string;
+  build?: string;
+  idea?: string;
 };
 
 const SITE = "https://anjanprasad.com";
@@ -74,6 +76,8 @@ export function autoReplySubject(name: string, kind: LeadKind): string {
     mentorship: `${first}, I have your story`,
     speaking: `${first}, thank you for the invitation`,
     contact: `${first}, I have your message`,
+    coaching: `${first}, your coaching application has reached me`,
+    workshop: `${first}, your seat request has reached me`,
   };
   return subjects[kind];
 }
@@ -129,6 +133,20 @@ export function autoReply(name: string, kind: LeadKind, ctx: AutoReplyContext = 
       what = `${ctx.organisation ? `<b>${esc(ctx.organisation)}</b>` : "Your session"}${ctx.engagement ? `, ${esc(lower(ctx.engagement))}` : ""}: noted, and I&rsquo;ll read the brief myself.`;
       yourWords = ["The session you have in mind", ctx.details];
       outcome = `a yes, a question or two about the room, or a polite no`;
+      days = 5;
+      break;
+    case "coaching":
+      title = `Thank you for telling me, ${first}.`;
+      what = `Your coaching application is with me. I read every one myself, and I reply to each within 3 to 4 working days.`;
+      yourWords = ["What you want to build", ctx.build];
+      outcome = `a short call to see whether the 12 weeks fit where you are, before anything is paid`;
+      days = 4;
+      break;
+    case "workshop":
+      title = `You have a seat request, ${first}.`;
+      what = `Your idea is with me, and I will plan the evening around the room.`;
+      yourWords = ["Your idea in one line", ctx.idea];
+      outcome = `the joining link and payment details for the Founder&rsquo;s Evening`;
       days = 5;
       break;
     case "contact":

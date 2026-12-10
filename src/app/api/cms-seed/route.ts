@@ -6,7 +6,7 @@ import { TESTIMONIALS, JOURNEY, LIFE_PHOTOS } from "@/lib/data/site";
 import { AREAS } from "@/lib/data/areas";
 import { VENTURES, COMPANIES_ADVISED, CAREER, FACULTY, logoSrc } from "@/lib/data/brands";
 import { BRAND_PAGES, brandLogo } from "@/lib/data/brandPages";
-import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, type Faq } from "@/lib/data/faqs";
+import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, COACHING_FAQS, type Faq } from "@/lib/data/faqs";
 import {
   PAGE_TEXT,
   COACHING_FUNCTIONS,
@@ -14,6 +14,11 @@ import {
   WORKSHOP_DETAILS,
   WORKSHOP_TOPICS,
   WORKSHOP_RECEIVE,
+  WORKSHOP_PARTS,
+  COACHING_FIT,
+  COACHING_NOT_FIT,
+  COACHING_STAGES,
+  COACHING_INCLUDED,
   type Item,
 } from "@/lib/data/programmes";
 
@@ -358,9 +363,15 @@ const SECTIONS: SeedSection[] = [
   textSection("coaching-hero", "Business Coaching", "Hero", PAGE_TEXT.coachingHero),
   textSection("coaching-functions", "Business Coaching", "Eight core functions", PAGE_TEXT.coachingFunctions, COACHING_FUNCTIONS),
   textSection("coaching-receive", "Business Coaching", "What you receive", PAGE_TEXT.coachingReceive, COACHING_RECEIVE),
+  textSection("coaching-fit", "Business Coaching", "Is this you", PAGE_TEXT.coachingFit, COACHING_FIT),
+  textSection("coaching-notfit", "Business Coaching", "Not for you if", PAGE_TEXT.coachingNotFit, COACHING_NOT_FIT),
+  textSection("coaching-stages", "Business Coaching", "The 12 weeks", PAGE_TEXT.coachingStages, COACHING_STAGES),
+  textSection("coaching-included", "Business Coaching", "What you get", PAGE_TEXT.coachingIncluded, COACHING_INCLUDED),
+  textSection("coaching-coach", "Business Coaching", "Your coach", PAGE_TEXT.coachingCoach),
   textSection("coaching-terms", "Business Coaching", "Terms", PAGE_TEXT.coachingTerms),
   textSection("coaching-apply", "Business Coaching", "Start here", PAGE_TEXT.coachingApply),
   textSection("workshops-hero", "Business Workshops", "Hero", PAGE_TEXT.workshopsHero),
+  textSection("workshops-parts", "Business Workshops", "The evening", PAGE_TEXT.workshopsParts, WORKSHOP_PARTS),
   textSection("workshops-details", "Business Workshops", "Details", PAGE_TEXT.workshopsDetails, WORKSHOP_DETAILS),
   textSection("workshops-topics", "Business Workshops", "Workshop topics", PAGE_TEXT.workshopsTopics, WORKSHOP_TOPICS),
   textSection("workshops-receive", "Business Workshops", "What participants receive", PAGE_TEXT.workshopsReceive, WORKSHOP_RECEIVE),
@@ -369,6 +380,7 @@ const SECTIONS: SeedSection[] = [
   textSection("newsletter-subscribe", "Weekly letter", "Subscribe", PAGE_TEXT.newsletterSubscribe),
   faqSection("advisory-faq", "Business Advisory", "Questions founders ask", ADVISORY_FAQS),
   faqSection("mentorship-faq", "Mentorship", "Questions before you apply", MENTORSHIP_FAQS),
+  faqSection("coaching-faq", "Business Coaching", "Questions founders ask first", COACHING_FAQS),
   faqSection("speaking-faq", "Speaker", "Questions about speaking", SPEAKING_FAQS),
   faqSection("knowledge-faq", "Knowledge Hub", "Questions about the hub", KNOWLEDGE_FAQS),
   {
