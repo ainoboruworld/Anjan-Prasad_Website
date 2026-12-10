@@ -3047,3 +3047,15 @@ nav .l .dd.open .menu{opacity:1;pointer-events:auto;transform:none}
 .art .abs{margin:8px 0 34px;padding:22px 26px;border-left:2px solid var(--gold);background:var(--mist);border-radius:0 12px 12px 0}
 .art .abs .lab{display:block;margin-bottom:8px}
 .art .abs p{font:400 18px/1.6 var(--font-serif);color:var(--navy);margin:0}
+
+/* Offers ticker above the nav (Sanity: site-offers). */
+.offer-ticker{position:absolute;top:0;left:0;right:0;z-index:6;height:36px;overflow:hidden;background:var(--navy);color:var(--off);display:flex;align-items:center;font-size:13px;letter-spacing:.06em}
+.offer-ticker a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+body:has(.offer-ticker) nav{top:36px}
+.offer-track{display:flex;width:max-content;animation:offer-scroll 38s linear infinite}
+.offer-ticker:hover .offer-track{animation-play-state:paused}
+.offer-run{display:flex;flex-shrink:0}
+.offer-item{display:inline-flex;align-items:center;white-space:nowrap;padding-right:28px}
+.offer-sep{margin-left:28px;color:var(--gold,#CDB27A);font-size:10px}
+@keyframes offer-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.offer-track{animation:none}}

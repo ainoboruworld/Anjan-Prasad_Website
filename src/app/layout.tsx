@@ -4,6 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { QueryProvider } from "@/components/providers/QueryProvider";
 import { Header } from "@/components/layout/Header";
+import { OfferTicker } from "@/components/layout/OfferTicker";
 import { getBrandsMenu } from "@/lib/brands";
 import { Footer } from "@/components/layout/Footer";
 import { Loader } from "@/components/shared/Loader";
@@ -110,6 +111,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <QueryProvider>
           <SiteChrome>
             <Loader />
+            <OfferTicker />
             <Header brands={brandsMenu} />
           </SiteChrome>
           {children}
