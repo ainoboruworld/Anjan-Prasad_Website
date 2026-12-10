@@ -360,6 +360,7 @@ const SECTIONS: SeedSection[] = [
       { title: "Conferences and corporate events", text: "Keynotes and fireside chats on strategy, profitability and operating discipline, sized to the room and the hour." },
     ],
   },
+  textSection("site-offers", "Site", "Offers ticker", { heading: "", body: "" }, []),
   textSection("coaching-hero", "Business Coaching", "Hero", PAGE_TEXT.coachingHero),
   textSection("coaching-functions", "Business Coaching", "Eight core functions", PAGE_TEXT.coachingFunctions, COACHING_FUNCTIONS),
   textSection("coaching-receive", "Business Coaching", "What you receive", PAGE_TEXT.coachingReceive, COACHING_RECEIVE),

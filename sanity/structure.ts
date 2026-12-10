@@ -2,6 +2,7 @@ import type { StructureResolver } from "sanity/structure";
 import { apiVersion } from "./env";
 
 const PAGES = [
+  "Site",
   "Home",
   "About",
   "Business Advisory",
