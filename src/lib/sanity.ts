@@ -70,6 +70,8 @@ interface RawPost {
   sections?: ArticleCmsSection[];
   metaTitle?: string;
   metaDescription?: string;
+  summary?: string;
+  faqs?: { q: string; a: string }[];
   sources?: string;
   caseStudy?: {
     sector?: string;
@@ -103,7 +105,8 @@ function toCaseStudy(c: NonNullable<RawPost["caseStudy"]>, seed?: Article): Arti
 
 const POST_QUERY = `*[_type == "blogPost" && defined(slug.current) && publishedAt <= now()] | order(publishedAt desc){
   "slug": slug.current, hidden, title, "category": category->title, publishedAt, readTime, excerpt,
-  "imageUrl": featuredImage.asset->url, "cardImageUrl": cardImage.asset->url, kicker, bannerTitle, body, sources, metaTitle, metaDescription,
+  "imageUrl": featuredImage.asset->url, "cardImageUrl": cardImage.asset->url, kicker, bannerTitle, body, sources, metaTitle, metaDescription, summary,
+  "faqs": faqs[]{"q": question, "a": answer},
   "sections": sections[]{heading, text, "imageUrl": image.asset->url, "imageAlt": image.alt, "imageCaption": image.caption},
   "caseStudy": select(defined(caseStudy.sector) => caseStudy{sector, client, "logoUrl": logo.asset->url, summary, metrics, tags, quoteText, quoteBy}, null)
 }`;
@@ -139,6 +142,8 @@ function toArticle(p: RawPost, seed?: Article): CmsArticle {
     cmsSections: p.sections?.length ? p.sections : undefined,
     metaTitle: p.metaTitle,
     metaDescription: p.metaDescription,
+    summary: p.summary || seed?.summary,
+    faqs: p.faqs?.length ? p.faqs : seed?.faqs,
   };
 }
 

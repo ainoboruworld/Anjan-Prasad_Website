@@ -2,6 +2,7 @@ import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { ApMark } from "../brand/ApMark";
 import { ArticleActions } from "./ArticleActions";
+import { Faq } from "@/components/seo/Faq";
 import { Cta } from "../ui/Cta";
 import { articleHref, articleMeta, splitTitle, type Article } from "@/lib/data/articles";
 import type { CmsArticle } from "@/lib/sanity";
@@ -275,7 +276,18 @@ export function ArticleView({ article, related }: { article: CmsArticle; related
           {article.image.startsWith("/images/life-") && <figcaption>Placeholder banner: swap with final artwork</figcaption>}
         </figure>
 
+        {article.summary && (
+          <aside className="abs" aria-label="In short">
+            <span className="lab">In short</span>
+            <p>{article.summary}</p>
+          </aside>
+        )}
+
         {body}
+
+        {article.faqs?.length ? (
+          <Faq items={article.faqs} label="Questions about this piece" title={<>Questions, <em>answered.</em></>} />
+        ) : null}
 
         <div className="more-r">
           <span className="lab">Keep reading</span>

@@ -12,6 +12,8 @@ import { KnowledgeTeaser } from "@/components/home/KnowledgeTeaser";
 import { CloseCta } from "@/components/shared/CloseCta";
 import type { Metadata } from "next";
 import { getArticles, getSections, getPageSeo, getBrandLogos, getAreas, getHeroSlides, getHeroBanners, splitEm } from "@/lib/sanity";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
+import { SITE } from "@/lib/data/site";
 
 export const revalidate = 300;
 
@@ -49,6 +51,7 @@ export default async function HomePage() {
 
   return (
     <main className="pg on" data-p="home" id="main">
+      <WebPageSchema path="/" name={SITE.title} description={SITE.description} />
       <Hero sec={sec["home-hero"]} slides={heroSlides} banners={heroBanners} />
       <TrustWall sec={sec["home-trust"]} logos={logos} />
       <CasesRow sec={sec["home-cases"]} cases={all.filter((a) => a.caseStudy)} />

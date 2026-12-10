@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/data/site";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   return (
     <main className="pg on" id="main">
+      <WebPageSchema path="/privacy" name="Privacy Policy" description="How Anjan Prasad handles the details you share through this website, the cookies it uses, and how to change your choices." />
       <div className="legal">
         <span className="lab">Legal</span>
         <h1>Privacy Policy</h1>

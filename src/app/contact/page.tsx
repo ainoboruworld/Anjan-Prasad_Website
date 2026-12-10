@@ -3,6 +3,7 @@ import { getSections, secHeading, pageMetadata, getSiteSeo } from "@/lib/sanity"
 import { ContactForm } from "@/components/forms/ContactForm";
 import { SITE } from "@/lib/data/site";
 import { Socials } from "@/components/shared/Socials";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,6 +22,7 @@ export default async function ContactPage() {
   const h1 = secHeading(hero, { plain: "Let\u2019s ", em: "talk." });
   return (
     <main className="pg on" data-p="contact" id="main">
+      <WebPageSchema path="/contact" name="Contact" description="For advisory, use the application. For everything else, speaking, collaborations, press or just a hello, write to Anjan here." />
       <header className="ph1">
         <div className="wrap cgrid">
           <div>

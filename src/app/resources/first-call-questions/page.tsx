@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChecklistActions } from "@/components/resources/ChecklistActions";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "The 7 questions I ask before a first call",
@@ -44,6 +45,7 @@ const QUESTIONS: { q: string; why: string }[] = [
 export default function FirstCallQuestionsPage() {
   return (
     <main className="pg on" id="main" data-p="resource">
+      <WebPageSchema path="/resources/first-call-questions" name="The 7 questions I ask before a first call" description="The seven questions Anjan Prasad asks every founder and business owner before working together. Answer them honestly and half the decision settles itself." />
       <article className="art res">
         <div className="aw">
           <Link href="/knowledge-hub" className="back">

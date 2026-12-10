@@ -3,19 +3,14 @@ import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 export const metadata: Metadata = {
   title: "Business Coaching",
   description:
-    "One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions, at ₹9,000 per week.",
+    "One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions.",
   alternates: { canonical: "/business-coaching" },
 };
-
-const TERMS = [
-  { n: "01", h: "₹9,000 per week", p: "Recommended duration 12 weeks. Total investment ₹1,08,000." },
-  { n: "02", h: "Weekly one-to-one", p: "Structured coaching sessions, every week, for the full programme." },
-  { n: "03", h: "30-day money-back guarantee", p: "Subject to terms and conditions. Applies to programmes booked for a minimum of 12 weeks." },
-];
 
 const FUNCTIONS = [
   { h: "Marketing", p: "Brand positioning, marketing strategy, customer acquisition and retention" },
@@ -42,6 +37,7 @@ const RECEIVE = [
 export default function BusinessCoachingPage() {
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/business-coaching" name="Business Coaching" description="One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">Programs · Business Coaching</span>
@@ -60,24 +56,18 @@ export default function BusinessCoachingPage() {
         <div className="wrap">
           <div className="sh">
             <div>
-              <span className="lab">Investment</span>
+              <span className="lab">Terms</span>
               <h2>
-                ₹9,000 <em>per week.</em>
+                Clear <em>terms.</em>
               </h2>
             </div>
           </div>
-          <div className="c3 plain">
-            {TERMS.map((r) => (
-              <div key={r.n}>
-                <span className="lab">{r.n}</span>
-                <h3>{r.h}</h3>
-                <p>{r.p}</p>
-              </div>
-            ))}
-          </div>
+          <p>
+            A 30-day money-back guarantee applies to programmes booked for a minimum of 12 weeks, subject to terms and
+            conditions.
+          </p>
         </div>
       </section>
-
       <section className="sec">
         <div className="wrap">
           <div className="sh">
@@ -148,7 +138,7 @@ export default function BusinessCoachingPage() {
         name="Business Coaching"
         type="ProfessionalService"
         path="/business-coaching"
-        description="One-to-one business coaching for founders and business owners in India: a 12-week programme at ₹9,000 per week, covering marketing, sales, finance, operations, technology and more."
+        description="One-to-one business coaching for founders and business owners in India: a 12-week programme covering marketing, sales, finance, operations, technology and more."
       />
     </main>
   );

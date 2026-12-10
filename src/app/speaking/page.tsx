@@ -7,6 +7,7 @@ import { Signature } from "@/components/ui/Signature";
 import { SpeakingForm } from "@/components/forms/SpeakingForm";
 import { Faq } from "@/components/seo/Faq";
 import { SPEAKING_FAQS } from "@/lib/data/faqs";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
 const TALKS = [
@@ -62,6 +63,7 @@ export default async function SpeakingPage() {
   const h1 = secHeading(hero, { plain: "Ask him anything. ", em: "He has run the numbers." });
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/speaking" name="Speaker" description="Invite Anjan Prasad to your podcast, business school or event. Seventeen plus years of building and advising profitable businesses, told plainly, with real numbers." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">{hero?.label ?? "Speaker"}</span>

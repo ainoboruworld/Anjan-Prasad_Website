@@ -8,6 +8,7 @@ import { Diagnosis } from "@/components/consultation/Diagnosis";
 import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { ADVISORY_FAQS } from "@/lib/data/faqs";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
 const WHO = [
@@ -77,6 +78,7 @@ export default async function BusinessAdvisoryPage({
 
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/business-advisory" name="Business Advisory" description="Clear decisions for founders who are building for the long run. Business advisory and one-to-one consulting with Anjan Prasad, from a single session to an ongoing seat at your table." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">{hero?.label ?? "Programs · Business Advisory"}</span>
@@ -199,39 +201,6 @@ export default async function BusinessAdvisoryPage({
         }
       />
 
-
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Investment</span>
-              <h2>
-                ₹3,999 <em>per session.</em>
-              </h2>
-            </div>
-          </div>
-          <div className="c3 plain">
-            <div>
-              <span className="lab">01</span>
-              <h3>Minimum 60 minutes, one-to-one</h3>
-              <p>A consultation on one specific business problem, challenge or decision.</p>
-            </div>
-            <div>
-              <span className="lab">02</span>
-              <h3>Prepared in advance</h3>
-              <p>
-                You complete a detailed business questionnaire and share documents. Payment is completed, then I have at
-                least five working days to study the information before we speak.
-              </p>
-            </div>
-            <div>
-              <span className="lab">03</span>
-              <h3>Action points</h3>
-              <p>Personalised recommendations, key action points and practical next steps.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {!sec["advisory-help"]?.hidden && (
       <section className="sec ways">

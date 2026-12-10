@@ -8,6 +8,7 @@ import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { Faq } from "@/components/seo/Faq";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { MENTORSHIP_FAQS } from "@/lib/data/faqs";
+import { WebPageSchema } from "@/components/seo/WebPageSchema";
 
 
 const DIFF = [
@@ -67,6 +68,7 @@ export default async function MentorshipPage() {
   const h1 = secHeading(hero, { plain: "A seat at your table, ", em: "for the whole journey." });
   return (
     <main className="pg on" data-p="advisory" id="main">
+      <WebPageSchema path="/mentorship" name="Mentorship" description="Long-term mentorship for a small number of early-stage founders. Anjan Prasad takes a seat at your table for the journey, sometimes with equity, always with skin in the game." />
       <header className="ph1">
         <div className="wrap">
           <span className="lab">{hero?.label ?? "Programs · Mentorship"}</span>
@@ -162,37 +164,6 @@ export default async function MentorshipPage() {
         path="/mentorship"
         description="Long-term mentorship for a small number of early-stage founders in India, sometimes with equity. Hands-on, honest and over the whole journey."
       />
-
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Investment</span>
-              <h2>
-                ₹999 <em>per week.</em>
-              </h2>
-              <p>Recommended duration: 6 months. Long-term one-to-one mentorship, not a one-off consultation.</p>
-            </div>
-          </div>
-          <div className="c3 plain">
-            <div>
-              <span className="lab">01</span>
-              <h3>Regular one-to-one conversations</h3>
-              <p>Experience-based guidance and practical business insights, shaped around your entrepreneurial journey.</p>
-            </div>
-            <div>
-              <span className="lab">02</span>
-              <h3>Guidance on important decisions</h3>
-              <p>Key learnings and takeaways from real business experiences, mistakes and successes.</p>
-            </div>
-            <div>
-              <span className="lab">03</span>
-              <h3>Long-term development</h3>
-              <p>Starting and building businesses, leadership, team management and managing uncertainty.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section className="sec apply" id="apply">
         <div className="wrap">

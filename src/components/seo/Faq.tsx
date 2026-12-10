@@ -4,7 +4,18 @@ import type { Faq as FaqItem } from "@/lib/data/faqs";
  * Plain question-and-answer section with matching FAQPage schema. Written so
  * each answer stands alone when a search engine or AI assistant quotes it.
  */
-export function Faq({ items, label = "Questions founders ask", title }: { items: FaqItem[]; label?: string; title: React.ReactNode }) {
+export function Faq({
+  items,
+  label = "Questions founders ask",
+  title,
+  schema = true,
+}: {
+  items: FaqItem[];
+  label?: string;
+  title: React.ReactNode;
+  /** Output FAQPage structured data for this section (on by default). */
+  schema?: boolean;
+}) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -16,7 +27,7 @@ export function Faq({ items, label = "Questions founders ask", title }: { items:
   };
   return (
     <section className="sec faq">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />}
       <div className="wrap">
         <div className="sh">
           <div>
