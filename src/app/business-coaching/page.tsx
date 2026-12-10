@@ -67,7 +67,7 @@ export default async function BusinessCoachingPage() {
           </h1>
           <p>{hero?.body ?? PAGE_TEXT.coachingHero.body}</p>
           <Cta href="#apply">Apply for the next cohort</Cta>
-          <p className="lab">12 weeks · one to one · Six seats a quarter</p>
+          <p className="lab" style={{ marginTop: 26, marginBottom: 0 }}>12 weeks · one to one · Six seats a quarter</p>
         </div>
       </header>
 

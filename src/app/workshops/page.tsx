@@ -45,7 +45,7 @@ export default async function WorkshopsPage() {
           </h1>
           <p>{hero?.body ?? PAGE_TEXT.workshopsHero.body}</p>
           <Cta href="#apply">Reserve a seat</Cta>
-          <p className="lab">Live online · 60 to 90 minutes · Small on purpose</p>
+          <p className="lab" style={{ marginTop: 26, marginBottom: 0 }}>Live online · 60 to 90 minutes · Small on purpose</p>
         </div>
       </header>
 
