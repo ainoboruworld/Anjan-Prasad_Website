@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/sanity";
 import { Signature } from "@/components/ui/Signature";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
 import { getSections, secHeading, splitEm } from "@/lib/sanity";
 import { PAGE_TEXT } from "@/lib/data/programmes";
 
-export const metadata: Metadata = {
-  title: "The weekly letter",
-  description:
-    "The weekly letter from Anjan Prasad on starting, running and growing a business. One email a week, and you can unsubscribe at any time.",
-  alternates: { canonical: "/newsletter" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...(await pageMetadata("Weekly letter", { title: "The weekly letter", description: "The weekly letter from Anjan Prasad on starting, running and growing a business. One email a week, and you can unsubscribe at any time." })),
+    alternates: { canonical: "/newsletter" },
+  };
+}
 
 /** The weekly letter: text is editable in Sanity; built-in copy is the fallback. */
 export default async function NewsletterPage() {

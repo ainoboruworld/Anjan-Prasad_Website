@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/sanity";
 import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { WorkshopForm } from "@/components/forms/WorkshopForm";
@@ -9,12 +10,12 @@ import { getSections, secHeading, splitEm } from "@/lib/sanity";
 import { faqsFrom, WORKSHOP_FAQS } from "@/lib/data/faqs";
 import { PAGE_TEXT, WORKSHOP_DETAILS, WORKSHOP_TOPICS, WORKSHOP_RECEIVE, WORKSHOP_PARTS, listFrom } from "@/lib/data/programmes";
 
-export const metadata: Metadata = {
-  title: "Business Workshops",
-  description:
-    "Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business. ",
-  alternates: { canonical: "/workshops" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...(await pageMetadata("Business Workshops", { title: "Business Workshops", description: "Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business. " })),
+    alternates: { canonical: "/workshops" },
+  };
+}
 
 /** Business workshops: text and lists are editable in Sanity; built-in copy is the fallback. */
 export default async function WorkshopsPage() {

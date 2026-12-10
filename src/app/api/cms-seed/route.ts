@@ -584,6 +584,9 @@ export async function GET(req: Request) {
     { page: "Business Advisory", metaTitle: "Business Advisory", metaDescription: "Clear decisions for founders who are building for the long run. Business advisory and one-to-one consulting with Anjan Prasad, from a single session to an ongoing seat at your table." },
     { page: "Mentorship", metaTitle: "Mentorship", metaDescription: "Long-term mentorship for a small number of early-stage founders. Anjan Prasad takes a seat at your table for the journey, sometimes with equity, always with skin in the game." },
     { page: "Speaker", metaTitle: "Speaker", metaDescription: "Invite Anjan Prasad to your podcast, business school or event. Seventeen plus years of building and advising profitable businesses, told plainly, with real numbers." },
+    { page: "Business Coaching", metaTitle: "Business Coaching", metaDescription: "One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." },
+    { page: "Business Workshops", metaTitle: "Business Workshops", metaDescription: "Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business." },
+    { page: "Weekly letter", metaTitle: "The weekly letter", metaDescription: "The weekly letter from Anjan Prasad on starting, running and growing a business. One email a week, and you can unsubscribe at any time." },
     { page: "Contact", metaTitle: "Contact", metaDescription: "For advisory, use the application. For everything else, speaking, collaborations, press or just a hello, write to Anjan here." },
   ];
   for (const ps of PAGE_SEO) {

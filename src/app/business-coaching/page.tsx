@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/sanity";
 import { Cta } from "@/components/ui/Cta";
 import { Signature } from "@/components/ui/Signature";
 import { CoachingForm } from "@/components/forms/CoachingForm";
@@ -18,12 +19,12 @@ import {
   listFrom,
 } from "@/lib/data/programmes";
 
-export const metadata: Metadata = {
-  title: "Business Coaching",
-  description:
-    "One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions.",
-  alternates: { canonical: "/business-coaching" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    ...(await pageMetadata("Business Coaching", { title: "Business Coaching", description: "One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." })),
+    alternates: { canonical: "/business-coaching" },
+  };
+}
 
 /** A section heading from Sanity, or the built-in heading, split at *asterisks*. */
 function Head({ sec, fallback, tag: Tag = "h2" }: { sec: Parameters<typeof secHeading>[0]; fallback: string; tag?: "h2" }) {
