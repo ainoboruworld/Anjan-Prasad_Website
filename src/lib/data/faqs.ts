@@ -82,6 +82,29 @@ export const SPEAKING_FAQS: Faq[] = [
 ];
 
 /** Knowledge Hub: questions about the articles, PDFs and the weekly letter. */
+export const WORKSHOP_FAQS: Faq[] = [
+  {
+    q: "Who is a workshop for?",
+    a: "People working a job, aspiring entrepreneurs and anyone planning to start their own business. No business is needed to come.",
+  },
+  {
+    q: "How long is a workshop and where is it held?",
+    a: "Each workshop is a live online group session of 60 to 90 minutes, with live Q&A, so you can join from anywhere.",
+  },
+  {
+    q: "Do I need to bring an idea?",
+    a: "Bring one if you have it. Tell me a line about it when you reserve, so I can plan the session around the room.",
+  },
+  {
+    q: "What do I take home?",
+    a: "A one-page idea test you can reuse, the first thing to try this week, and a recording of the session.",
+  },
+  {
+    q: "How do I reserve a seat and pay?",
+    a: "Send the seat request form. You will get the joining link and payment details by email.",
+  },
+];
+
 export const COACHING_FAQS: Faq[] = [
   {
     q: "I do not have a business yet. Can I still join?",

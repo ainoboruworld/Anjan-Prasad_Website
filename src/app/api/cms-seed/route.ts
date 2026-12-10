@@ -6,7 +6,7 @@ import { TESTIMONIALS, JOURNEY, LIFE_PHOTOS } from "@/lib/data/site";
 import { AREAS } from "@/lib/data/areas";
 import { VENTURES, COMPANIES_ADVISED, CAREER, FACULTY, logoSrc } from "@/lib/data/brands";
 import { BRAND_PAGES, brandLogo } from "@/lib/data/brandPages";
-import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, COACHING_FAQS, type Faq } from "@/lib/data/faqs";
+import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, COACHING_FAQS, WORKSHOP_FAQS, type Faq } from "@/lib/data/faqs";
 import {
   PAGE_TEXT,
   COACHING_FUNCTIONS,
@@ -381,6 +381,7 @@ const SECTIONS: SeedSection[] = [
   faqSection("advisory-faq", "Business Advisory", "Questions founders ask", ADVISORY_FAQS),
   faqSection("mentorship-faq", "Mentorship", "Questions before you apply", MENTORSHIP_FAQS),
   faqSection("coaching-faq", "Business Coaching", "Questions founders ask first", COACHING_FAQS),
+  faqSection("workshops-faq", "Business Workshops", "Questions about workshops", WORKSHOP_FAQS),
   faqSection("speaking-faq", "Speaker", "Questions about speaking", SPEAKING_FAQS),
   faqSection("knowledge-faq", "Knowledge Hub", "Questions about the hub", KNOWLEDGE_FAQS),
   {
@@ -583,6 +584,9 @@ export async function GET(req: Request) {
     { page: "Business Advisory", metaTitle: "Business Advisory", metaDescription: "Clear decisions for founders who are building for the long run. Business advisory and one-to-one consulting with Anjan Prasad, from a single session to an ongoing seat at your table." },
     { page: "Mentorship", metaTitle: "Mentorship", metaDescription: "Long-term mentorship for a small number of early-stage founders. Anjan Prasad takes a seat at your table for the journey, sometimes with equity, always with skin in the game." },
     { page: "Speaker", metaTitle: "Speaker", metaDescription: "Invite Anjan Prasad to your podcast, business school or event. Seventeen plus years of building and advising profitable businesses, told plainly, with real numbers." },
+    { page: "Business Coaching", metaTitle: "Business Coaching", metaDescription: "One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." },
+    { page: "Business Workshops", metaTitle: "Business Workshops", metaDescription: "Live online group workshops of 60 to 90 minutes on how to start and how to build and grow a business." },
+    { page: "Weekly letter", metaTitle: "The weekly letter", metaDescription: "The weekly letter from Anjan Prasad on starting, running and growing a business. One email a week, and you can unsubscribe at any time." },
     { page: "Contact", metaTitle: "Contact", metaDescription: "For advisory, use the application. For everything else, speaking, collaborations, press or just a hello, write to Anjan here." },
   ];
   for (const ps of PAGE_SEO) {
