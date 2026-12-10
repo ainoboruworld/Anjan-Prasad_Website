@@ -7,6 +7,27 @@ import { AREAS } from "@/lib/data/areas";
 import { VENTURES, COMPANIES_ADVISED, CAREER, FACULTY, logoSrc } from "@/lib/data/brands";
 import { BRAND_PAGES, brandLogo } from "@/lib/data/brandPages";
 import { ADVISORY_FAQS, MENTORSHIP_FAQS, SPEAKING_FAQS, KNOWLEDGE_FAQS, type Faq } from "@/lib/data/faqs";
+import {
+  PAGE_TEXT,
+  COACHING_FUNCTIONS,
+  COACHING_RECEIVE,
+  WORKSHOP_DETAILS,
+  WORKSHOP_TOPICS,
+  WORKSHOP_RECEIVE,
+  type Item,
+} from "@/lib/data/programmes";
+
+/** A page section seeded from the built-in text: heading, body and an optional list. */
+function textSection(key: string, page: string, sectionTitle: string, t: { heading: string; body: string }, items?: Item[]) {
+  return {
+    key,
+    page,
+    sectionTitle,
+    heading: t.heading,
+    ...(t.body ? { body: t.body } : {}),
+    ...(items ? { items: items.map((i) => ({ title: i.title, ...(i.text ? { text: i.text } : {}) })) } : {}),
+  };
+}
 
 /** An FAQ list as an editable section: each question is an item (title = question, text = answer). */
 function faqSection(key: string, page: string, heading: string, faqs: Faq[]) {
@@ -334,6 +355,18 @@ const SECTIONS: SeedSection[] = [
       { title: "Conferences and corporate events", text: "Keynotes and fireside chats on strategy, profitability and operating discipline, sized to the room and the hour." },
     ],
   },
+  textSection("coaching-hero", "Business Coaching", "Hero", PAGE_TEXT.coachingHero),
+  textSection("coaching-functions", "Business Coaching", "Eight core functions", PAGE_TEXT.coachingFunctions, COACHING_FUNCTIONS),
+  textSection("coaching-receive", "Business Coaching", "What you receive", PAGE_TEXT.coachingReceive, COACHING_RECEIVE),
+  textSection("coaching-terms", "Business Coaching", "Terms", PAGE_TEXT.coachingTerms),
+  textSection("coaching-apply", "Business Coaching", "Start here", PAGE_TEXT.coachingApply),
+  textSection("workshops-hero", "Business Workshops", "Hero", PAGE_TEXT.workshopsHero),
+  textSection("workshops-details", "Business Workshops", "Details", PAGE_TEXT.workshopsDetails, WORKSHOP_DETAILS),
+  textSection("workshops-topics", "Business Workshops", "Workshop topics", PAGE_TEXT.workshopsTopics, WORKSHOP_TOPICS),
+  textSection("workshops-receive", "Business Workshops", "What participants receive", PAGE_TEXT.workshopsReceive, WORKSHOP_RECEIVE),
+  textSection("workshops-enquire", "Business Workshops", "Enquire", PAGE_TEXT.workshopsEnquire),
+  textSection("newsletter-hero", "Weekly letter", "Hero", PAGE_TEXT.newsletterHero),
+  textSection("newsletter-subscribe", "Weekly letter", "Subscribe", PAGE_TEXT.newsletterSubscribe),
   faqSection("advisory-faq", "Business Advisory", "Questions founders ask", ADVISORY_FAQS),
   faqSection("mentorship-faq", "Mentorship", "Questions before you apply", MENTORSHIP_FAQS),
   faqSection("speaking-faq", "Speaker", "Questions about speaking", SPEAKING_FAQS),

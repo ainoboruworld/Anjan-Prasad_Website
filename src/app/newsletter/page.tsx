@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Signature } from "@/components/ui/Signature";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
+import { getSections, secHeading, splitEm } from "@/lib/sanity";
+import { PAGE_TEXT } from "@/lib/data/programmes";
 
 export const metadata: Metadata = {
   title: "The weekly letter",
@@ -10,8 +12,14 @@ export const metadata: Metadata = {
   alternates: { canonical: "/newsletter" },
 };
 
-/** The weekly letter: a short page to subscribe, with the same form used across the site. */
-export default function NewsletterPage() {
+/** The weekly letter: text is editable in Sanity; built-in copy is the fallback. */
+export default async function NewsletterPage() {
+  const sec = await getSections();
+  const hero = sec["newsletter-hero"];
+  const heroHead = secHeading(hero, splitEm(PAGE_TEXT.newsletterHero.heading));
+  const subscribe = sec["newsletter-subscribe"];
+  const subHead = secHeading(subscribe, splitEm(PAGE_TEXT.newsletterSubscribe.heading));
+
   return (
     <main className="pg on" data-p="newsletter" id="main">
       <WebPageSchema path="/newsletter" name="The weekly letter" description="The weekly letter from Anjan Prasad on starting, running and growing a business. One email a week, and you can unsubscribe at any time." />
@@ -19,12 +27,10 @@ export default function NewsletterPage() {
         <div className="wrap">
           <span className="lab">The weekly letter</span>
           <h1>
-            One letter a week, <em>on the decisions that matter.</em>
+            {heroHead.plain}
+            {heroHead.em && <em>{heroHead.em}</em>}
           </h1>
-          <p>
-            Practical notes from Anjan Prasad on starting, running and growing a business. Written for people building
-            something, not for people who want to be motivated for five minutes.
-          </p>
+          <p>{hero?.body ?? PAGE_TEXT.newsletterHero.body}</p>
         </div>
       </header>
 
@@ -33,9 +39,10 @@ export default function NewsletterPage() {
           <div className="al">
             <span className="lab">Subscribe</span>
             <h2>
-              Get the letter <em>in your inbox.</em>
+              {subHead.plain}
+              {subHead.em && <em>{subHead.em}</em>}
             </h2>
-            <p>Add your name and email. You can unsubscribe from any email, at any time.</p>
+            <p>{subscribe?.body ?? PAGE_TEXT.newsletterSubscribe.body}</p>
             <Signature />
           </div>
           <NewsletterForm />

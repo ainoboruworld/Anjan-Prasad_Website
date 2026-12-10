@@ -4,6 +4,8 @@ import { Signature } from "@/components/ui/Signature";
 import { ConsultationForm } from "@/components/forms/ConsultationForm";
 import { ServiceSchema } from "@/components/seo/ServiceSchema";
 import { WebPageSchema } from "@/components/seo/WebPageSchema";
+import { getSections, secHeading, splitEm } from "@/lib/sanity";
+import { PAGE_TEXT, COACHING_FUNCTIONS, COACHING_RECEIVE, listFrom } from "@/lib/data/programmes";
 
 export const metadata: Metadata = {
   title: "Business Coaching",
@@ -12,29 +14,22 @@ export const metadata: Metadata = {
   alternates: { canonical: "/business-coaching" },
 };
 
-const FUNCTIONS = [
-  { h: "Marketing", p: "Brand positioning, marketing strategy, customer acquisition and retention" },
-  { h: "Sales", p: "Sales strategy, lead management, conversions and customer retention" },
-  { h: "Revenue Optimisation", p: "Pricing, revenue models, profitability and new opportunities" },
-  { h: "Finance", p: "Financial planning, cash flow, budgeting and cost management" },
-  { h: "Human Resources", p: "Recruitment, team structure, performance and delegation" },
-  { h: "Operations", p: "Processes, workflow management and efficiency" },
-  { h: "Logistics & Supply Chain", p: "Procurement, inventory, vendors and distribution" },
-  { h: "Technology", p: "Technology adoption, automation and business tools" },
-];
+/** Business coaching: text and lists are editable in Sanity; built-in copy is the fallback. */
+export default async function BusinessCoachingPage() {
+  const sec = await getSections();
+  const hero = sec["coaching-hero"];
+  const heroHead = secHeading(hero, splitEm(PAGE_TEXT.coachingHero.heading));
+  const functions = sec["coaching-functions"];
+  const fnHead = secHeading(functions, splitEm(PAGE_TEXT.coachingFunctions.heading));
+  const receive = sec["coaching-receive"];
+  const rcHead = secHeading(receive, splitEm(PAGE_TEXT.coachingReceive.heading));
+  const terms = sec["coaching-terms"];
+  const tmHead = secHeading(terms, splitEm(PAGE_TEXT.coachingTerms.heading));
+  const apply = sec["coaching-apply"];
+  const apHead = secHeading(apply, splitEm(PAGE_TEXT.coachingApply.heading));
+  const fnItems = listFrom(functions, COACHING_FUNCTIONS);
+  const rcItems = listFrom(receive, COACHING_RECEIVE);
 
-const RECEIVE = [
-  "Initial business health assessment",
-  "Evaluation of the eight core business functions",
-  "Identification of areas for improvement",
-  "Weekly one-to-one coaching",
-  "Action points and accountability",
-  "Progress reviews",
-  "Final 90-day business growth roadmap",
-];
-
-/** Business coaching: the programme as published; the copy can move to Sanity like the others. */
-export default function BusinessCoachingPage() {
   return (
     <main className="pg on" data-p="advisory" id="main">
       <WebPageSchema path="/business-coaching" name="Business Coaching" description="One-to-one business coaching for aspiring entrepreneurs and business owners: a 12-week programme across eight core business functions." />
@@ -42,93 +37,91 @@ export default function BusinessCoachingPage() {
         <div className="wrap">
           <span className="lab">Programs · Business Coaching</span>
           <h1>
-            Structured guidance, <em>week by week.</em>
+            {heroHead.plain}
+            {heroHead.em && <em>{heroHead.em}</em>}
           </h1>
-          <p>
-            One-to-one coaching for aspiring entrepreneurs and business owners who want to build, manage and improve their
-            business on a clear plan.
-          </p>
+          <p>{hero?.body ?? PAGE_TEXT.coachingHero.body}</p>
           <Cta href="#apply">Ask about coaching</Cta>
         </div>
       </header>
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Terms</span>
-              <h2>
-                Clear <em>terms.</em>
-              </h2>
-            </div>
-          </div>
-          <p>
-            A 30-day money-back guarantee applies to programmes booked for a minimum of 12 weeks, subject to terms and
-            conditions.
-          </p>
-        </div>
-      </section>
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">Eight core functions</span>
-              <h2>
-                Reviewed <em>together.</em>
-              </h2>
-              <p>
-                Depending on the business, some areas need more attention than others. The programme does not follow a
-                fixed checklist for every business.
-              </p>
-            </div>
-          </div>
-          <div className="c3 plain">
-            {FUNCTIONS.map((f, i) => (
-              <div key={f.h}>
-                <span className="lab">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{f.h}</h3>
-                <p>{f.p}</p>
+      {!terms?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Terms</span>
+                <h2>
+                  {tmHead.plain}
+                  {tmHead.em && <em>{tmHead.em}</em>}
+                </h2>
               </div>
-            ))}
+            </div>
+            <p>{terms?.body ?? PAGE_TEXT.coachingTerms.body}</p>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="sec">
-        <div className="wrap">
-          <div className="sh">
-            <div>
-              <span className="lab">What you receive</span>
-              <h2>
-                Every <em>session counts.</em>
-              </h2>
+      {!functions?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">Eight core functions</span>
+                <h2>
+                  {fnHead.plain}
+                  {fnHead.em && <em>{fnHead.em}</em>}
+                </h2>
+                <p>{functions?.body ?? PAGE_TEXT.coachingFunctions.body}</p>
+              </div>
+            </div>
+            <div className="c3 plain">
+              {fnItems.map((f, i) => (
+                <div key={f.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{f.title}</h3>
+                  {f.text && <p>{f.text}</p>}
+                </div>
+              ))}
             </div>
           </div>
-          <div className="c3 plain">
-            {RECEIVE.map((item, i) => (
-              <div key={item}>
-                <span className="lab">{String(i + 1).padStart(2, "0")}</span>
-                <h3>{item}</h3>
+        </section>
+      )}
+
+      {!receive?.hidden && (
+        <section className="sec">
+          <div className="wrap">
+            <div className="sh">
+              <div>
+                <span className="lab">What you receive</span>
+                <h2>
+                  {rcHead.plain}
+                  {rcHead.em && <em>{rcHead.em}</em>}
+                </h2>
               </div>
-            ))}
+            </div>
+            <div className="c3 plain">
+              {rcItems.map((item, i) => (
+                <div key={item.title}>
+                  <span className="lab">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                </div>
+              ))}
+            </div>
+            <p>{receive?.body ?? PAGE_TEXT.coachingReceive.body}</p>
           </div>
-          <p>
-            Outcome: a stronger business structure, better decision-making and a clear direction for growth.
-          </p>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="sec apply" id="apply">
         <div className="wrap">
           <div className="al">
             <span className="lab">Start here</span>
             <h2>
-              Tell me where the <em>business is.</em>
+              {apHead.plain}
+              {apHead.em && <em>{apHead.em}</em>}
             </h2>
-            <p>
-              Your business or idea, how long you have been operating, your biggest challenges, and what you want to achieve
-              in the next 12 weeks. I reply myself within 3&ndash;4 working days.
-            </p>
+            <p>{apply?.body ?? PAGE_TEXT.coachingApply.body}</p>
             <Signature />
           </div>
           <ConsultationForm kind="consultation" />
