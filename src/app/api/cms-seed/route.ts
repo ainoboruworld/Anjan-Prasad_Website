@@ -437,8 +437,29 @@ function listItem(text: string) {
   };
 }
 
+/**
+ * Programme sections whose copy was rewritten in the design canvas. With
+ * ?sync=programmes the seed overwrites these sections' heading, text and
+ * items with the current site copy. Edits made in the Studio to them are lost.
+ */
+const PROGRAMME_SYNC_KEYS = new Set([
+  "coaching-hero",
+  "coaching-fit",
+  "coaching-notfit",
+  "coaching-stages",
+  "coaching-included",
+  "coaching-coach",
+  "coaching-apply",
+  "workshops-hero",
+  "workshops-parts",
+  "workshops-receive",
+  "workshops-enquire",
+]);
+
 export async function GET(req: Request) {
-  const run = new URL(req.url).searchParams.get("run") === "1";
+  const params = new URL(req.url).searchParams;
+  const run = params.get("run") === "1";
+  const syncProgrammes = params.get("sync") === "programmes";
   if (!env.sanity.projectId) {
     return NextResponse.json({ ok: false, error: "NEXT_PUBLIC_SANITY_PROJECT_ID is not set." }, { status: 400 });
   }
@@ -527,6 +548,13 @@ export async function GET(req: Request) {
     const id = `sec-${s.key}`;
     const existed = Boolean(await client.getDocument(id).catch(() => null));
     await createIfMissing({ _id: id, _type: "pageSection", key: s.key, page: s.page, sectionTitle: s.sectionTitle, ...fields });
+    if (existed && syncProgrammes && PROGRAMME_SYNC_KEYS.has(s.key)) {
+      try {
+        await client.patch(id).set({ heading: s.heading, body: s.body ?? "", ...(items ? { items } : {}) }).commit();
+      } catch (err) {
+        failed.push(`${id} (sync): ${(err as Error).message}`);
+      }
+    }
     if (existed) {
       // Fill in fields this seed adds over time without touching anything
       // already edited in the Studio: set only what the document lacks.
