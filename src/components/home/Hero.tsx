@@ -1,11 +1,11 @@
 import { HeroSlideshow } from "./HeroSlideshow";
-import { SAMPLE_SLIDES, defaultSlide, type HeroSlide } from "@/lib/data/heroSlides";
+import { defaultSlide, type HeroSlide } from "@/lib/data/heroSlides";
 import type { PageSection } from "@/lib/sanity";
 
 /**
  * Home hero: the opening statement and Anjan's portrait on the soft-blue
- * arch. Slide 1 is this section; any extra slides (from Sanity "Hero slide"
- * documents) rotate behind it as a slideshow.
+ * arch. Slide 1 is this section; extra slides added in the Studio (Home hero
+ * text slides or banners) rotate behind it. With none, only the hero shows.
  */
 export function Hero({
   sec = {} as PageSection,
@@ -19,7 +19,6 @@ export function Hero({
   banners?: HeroSlide[];
 }) {
   if (sec?.hidden) return null;
-  // Until the Studio has banners or slides of its own, three sample text slides show the slideshow working.
-  const extra = banners.length || slides.length ? [...banners, ...slides] : SAMPLE_SLIDES;
-  return <HeroSlideshow slides={[defaultSlide(sec), ...extra]} />;
+  // With no extra slides in Sanity this is the single hero; the slideshow appears only when slides are added in the Studio.
+  return <HeroSlideshow slides={[defaultSlide(sec), ...banners, ...slides]} />;
 }

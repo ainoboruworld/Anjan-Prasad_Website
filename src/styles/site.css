@@ -3059,3 +3059,6 @@ body:has(.offer-ticker) nav{top:36px}
 .offer-sep{margin-left:28px;color:var(--gold,#CDB27A);font-size:10px}
 @keyframes offer-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.offer-track{animation:none}}
+
+/* Hero portrait sits inside the arch: rounded top, faded bottom. */
+.hero .fig{border-radius:999px 999px 0 0}
