@@ -28,7 +28,7 @@ export const HERO_DEFAULTS = {
   body: "I work with founders on the decisions that shape their businesses, from finding product-market fit to pricing, profitability and scaling. The goal is simple: build a business that grows with purpose and stands on its own.",
   ctaLabel: "Book a consultation",
   ctaHref: "/business-advisory#capply",
-  imageUrl: "/images/portrait-anjan.jpg",
+  imageUrl: "/images/hero-anjan-new.webp",
   imageAlt: "Anjan Prasad at his desk, pen in hand",
 } as const;
 

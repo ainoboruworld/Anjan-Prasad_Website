@@ -3062,3 +3062,16 @@ body:has(.offer-ticker) nav{top:36px}
 
 /* Hero portrait sits inside the arch: rounded top, faded bottom. */
 .hero .fig{border-radius:999px 999px 0 0}
+
+/* Phone header: one compact row (mark + name on the same line), burger on
+   the right. Desktop keeps the stacked lockup. */
+@media(max-width:900px){
+nav .wrap{height:68px;gap:12px}
+nav .logo.lockup{flex-direction:row;align-items:center;gap:10px;min-width:0}
+nav .logo.lockup .lg-l{display:block;flex:0 0 auto}
+nav .logo svg{height:34px}
+nav .logo.lockup .wm{font:500 10px/1.2 var(--font-sans);letter-spacing:.24em;padding-left:0;white-space:normal;max-width:9.5em}
+}
+@media(max-width:360px){
+nav .logo.lockup .wm{display:none}
+}
