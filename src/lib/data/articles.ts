@@ -301,6 +301,137 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    slug: "case-study-pizza-hut",
+    title: "Cutting Pizza Hut's cost per lead by almost two-thirds, and growing sales 70%",
+    category: "Case Studies",
+    date: "Paid ads",
+    publishedAt: "2026-12-14",
+    readTime: "4 min read",
+    excerpt: "Cost per lead cut from $145 to $52, sales up 70%.",
+    image: "/images/life-2.jpg",
+    kicker: "Case Studies",
+    summary: "Paid media rebuilt around cost per lead and sales, tracked over twelve months.",
+    faqs: [
+      { q: "What was the starting problem?", a: "Leads were expensive, at $145 each, and the spend was not turning into enough sales." },
+      { q: "What changed?", a: "Campaigns were rebuilt around cost per lead and sales, and tested and optimised over twelve months." },
+      { q: "What were the results?", a: "Cost per lead fell from $145 to $52, and sales rose 70%." },
+    ],
+    caseStudy: {
+      sector: "Food and beverage",
+      client: "Pizza Hut",
+      logo: "/brand-logos/case-pizza-hut.png",
+      cardMetrics: [["$52", "cost per lead (from $145)"], ["+70%", "sales"]],
+      summary: "Paid media rebuilt around cost per lead and sales, tracked over twelve months.",
+      metrics: [
+        ["$145 to $52", "cost per lead"],
+        ["+70%", "sales"],
+        ["12 months", "time frame"],
+      ],
+      tags: ["Paid ads", "Lead generation", "Sales tracking"],
+    },
+    body: [
+      {
+        type: "lead",
+        text: "Pizza Hut's paid media was producing expensive leads that did not turn into enough sales. Over twelve months, we rebuilt the campaigns around cost per lead and sales, and cut the cost per lead from $145 to $52 while growing sales by 70%.",
+      },
+      { type: "h2", text: "The challenge" },
+      { type: "p", text: "Leads were costing $145 each, and the spend was not converting into enough sales to justify it." },
+      { type: "h2", text: "The results" },
+      {
+        type: "ul",
+        items: [
+          "Cost per lead down from $145 to $52.",
+          "Sales up 70% over twelve months.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "case-study-one-travel",
+    title: "Growing One Travel's sales tenfold with paid ads across three markets",
+    category: "Case Studies",
+    date: "Paid ads",
+    publishedAt: "2026-12-14",
+    readTime: "4 min read",
+    excerpt: "10x sales, cost per lead cut from $185 to $85.",
+    image: "/images/life-4.jpg",
+    kicker: "Case Studies",
+    summary: "Paid campaigns across the US, UK and India, built to grow sales and lower cost per lead.",
+    faqs: [
+      { q: "Which markets did the campaigns cover?", a: "The US, UK and India, run as one global programme." },
+      { q: "What changed in the numbers?", a: "Sales grew 10x, and cost per lead fell from $185 to $85." },
+    ],
+    caseStudy: {
+      sector: "Travel",
+      client: "One Travel",
+      cardMetrics: [["10x", "sales"], ["$85", "cost per lead (from $185)"]],
+      summary: "Paid campaigns across the US, UK and India, built to grow sales and lower cost per lead.",
+      metrics: [
+        ["10x", "sales"],
+        ["$185 to $85", "cost per lead"],
+        ["US, UK, India", "markets"],
+      ],
+      tags: ["Paid ads", "Global campaigns", "Sales growth"],
+    },
+    body: [
+      {
+        type: "lead",
+        text: "One Travel grew sales tenfold by running paid campaigns across the US, UK and India, and cut its cost per lead from $185 to $85.",
+      },
+      { type: "h2", text: "The results" },
+      {
+        type: "ul",
+        items: [
+          "Sales up 10x.",
+          "Cost per lead down from $185 to $85.",
+          "Campaigns run across the US, UK and India.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "case-study-sony",
+    title: "Lowering Sony's cost per acquisition in the US market while growing order volume",
+    category: "Case Studies",
+    date: "Paid ads",
+    publishedAt: "2026-12-14",
+    readTime: "3 min read",
+    excerpt: "10% lower cost per acquisition, 30% more orders in the US.",
+    image: "/images/life-5.jpg",
+    kicker: "Case Studies",
+    summary: "Paid campaigns in the US market, tuned for lower cost per acquisition and higher order volume.",
+    faqs: [
+      { q: "Which market was this for?", a: "The US market." },
+      { q: "What were the results?", a: "Cost per acquisition fell 10%, and order volume rose 30%." },
+    ],
+    caseStudy: {
+      sector: "Consumer electronics",
+      client: "Sony",
+      logo: "/brand-logos/case-sony.png",
+      cardMetrics: [["-10%", "cost per acquisition"], ["+30%", "order volume"]],
+      summary: "Paid campaigns in the US market, tuned for lower cost per acquisition and higher order volume.",
+      metrics: [
+        ["-10%", "cost per acquisition"],
+        ["+30%", "order volume"],
+      ],
+      tags: ["Paid ads", "US market", "Order growth"],
+    },
+    body: [
+      {
+        type: "lead",
+        text: "In the US market, Sony's paid campaigns cut the cost per acquisition by 10% and grew order volume by 30%.",
+      },
+      { type: "h2", text: "The results" },
+      {
+        type: "ul",
+        items: [
+          "Cost per acquisition down 10%.",
+          "Order volume up 30%.",
+        ],
+      },
+    ],
+  },
 ];
 
 export const CASE_STUDIES = ARTICLES.filter((a) => a.caseStudy);
