@@ -65,11 +65,6 @@ function CmsMarquee({ logos, reverse = false }: { logos: CmsLogo[]; reverse?: bo
   );
 }
 
-/** Role text without the "01 · " numbering some documents still carry. */
-function venRole(role?: string): string | undefined {
-  return role?.replace(/^\s*\d+\s*[·.\-]\s*/, "");
-}
-
 /** "The brands built, advised, and led." — ventures, marquees, faculty. */
 export function TrustWall({ sec, logos = {} }: { sec?: PageSection; logos?: LogoGroups }) {
   if (sec?.hidden) return null;
@@ -81,39 +76,13 @@ export function TrustWall({ sec, logos = {} }: { sec?: PageSection; logos?: Logo
           <SecHead sec={sec} label="Trusted over seventeen years" plain="The brands built, " em="advised, and led." />
         </div>
 
-        {/* Ventures ride the same moving marquee as the logo rows below, so
-            more brands can be added in the Studio without crowding the grid. */}
-        <div className="ven ven-mq">
-          <div className="mq">
-            {[false, true].map((hidden) => (
-              <ul key={String(hidden)} aria-hidden={hidden || undefined}>
-                {logos.ventures?.length
-                  ? logos.ventures.map((v) => (
-                      <li key={v.name}>
-                        <div className="vc2">
-                          <small>{venRole(v.role)}</small>
-                          <b className="vlg">
-                            <CmsTile logo={v} />
-                          </b>
-                        </div>
-                      </li>
-                    ))
-                  : VENTURES.map((v) => (
-                      <li key={v.slug}>
-                        <div className="vc2">
-                          <small>{venRole(v.role)}</small>
-                          <b className="vlg">
-                            <LogoTile logo={v} />
-                          </b>
-                        </div>
-                      </li>
-                    ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-
         <div className="mqw">
+          <div className="mqh">
+            <span className="lab">Brands built</span>
+            <small>{`${(logos.ventures?.length ? logos.ventures : VENTURES).length} brands`}</small>
+          </div>
+          {logos.ventures?.length ? <CmsMarquee logos={logos.ventures} /> : <Marquee logos={VENTURES} />}
+
           <div className="mqh">
             <span className="lab">{sec?.items?.[0]?.title ?? "Companies advised"}</span>
             <small>{sec?.items?.[0]?.value ?? `${logos.advised?.length ?? COMPANIES_ADVISED.length} brands`}</small>
