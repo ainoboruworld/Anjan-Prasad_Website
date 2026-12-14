@@ -172,7 +172,7 @@ export const BRAND_PAGES: BrandPage[] = [
   },
   {
     slug: "auxman",
-    name: "Auxman",
+    name: "Auxman Advisors",
     kind: "founded",
     role: "Founder",
     sector: "Business advisory, compliance and finance",
@@ -188,7 +188,7 @@ export const BRAND_PAGES: BrandPage[] = [
       "Expert-led, AI-enabled. A live system tracks every ROC, GST and TDS date, and your team is a WhatsApp message away. You stop chasing paperwork and get back to building.",
       "Advice that goes beyond the tick mark. Books that help you make decisions, clear reports on cash and margins, and advisory for the next stage of growth, starting in Maharashtra and going across India.",
     ],
-    quote: ["At Auxman, if we hold your hand once, we will get you across the line.", "Anjan Prasad, Founder, Auxman"],
+    quote: ["At Auxman, if we hold your hand once, we will get you across the line.", "Anjan Prasad, Founder, Auxman Advisors"],
     lesson: "No dream is too small, and no idea is too early. What most founders lack is not ambition. It is someone who stays. A business is not built on the day it gets registered: it is built in the hundreds of small decisions after that, and that is exactly where founders need someone in their corner.",
     note: "No dream is too small. If your idea has potential.",
   },
