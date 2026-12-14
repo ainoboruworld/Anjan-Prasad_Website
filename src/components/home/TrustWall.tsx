@@ -65,6 +65,34 @@ function CmsMarquee({ logos, reverse = false }: { logos: CmsLogo[]; reverse?: bo
   );
 }
 
+/** Role text without the "01 · " numbering some documents still carry. */
+function venRole(role?: string): string | undefined {
+  return role?.replace(/^\s*\d+\s*[·.\-]\s*/, "");
+}
+
+/** Brands built: each logo with its role beneath, on the same moving strip. */
+function VentureMarquee({ logos }: { logos?: CmsLogo[] }) {
+  const items = logos?.length
+    ? logos.map((v) => ({ key: v.name, role: v.role, tile: <CmsTile logo={v} /> }))
+    : VENTURES.map((v) => ({ key: v.slug, role: v.role, tile: <LogoTile logo={v} /> }));
+  const row = (hidden: boolean) => (
+    <ul aria-hidden={hidden || undefined}>
+      {items.map((it) => (
+        <li key={it.key}>
+          <span className="vl">{it.tile}</span>
+          {it.role ? <small className="vrole">{venRole(it.role)}</small> : null}
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <div className="mq mq-venture">
+      {row(false)}
+      {row(true)}
+    </div>
+  );
+}
+
 /** "The brands built, advised, and led." — ventures, marquees, faculty. */
 export function TrustWall({ sec, logos = {} }: { sec?: PageSection; logos?: LogoGroups }) {
   if (sec?.hidden) return null;
@@ -81,7 +109,7 @@ export function TrustWall({ sec, logos = {} }: { sec?: PageSection; logos?: Logo
             <span className="lab">Brands built</span>
             <small>{`${(logos.ventures?.length ? logos.ventures : VENTURES).length} brands`}</small>
           </div>
-          {logos.ventures?.length ? <CmsMarquee logos={logos.ventures} /> : <Marquee logos={VENTURES} />}
+          <VentureMarquee logos={logos.ventures} />
 
           <div className="mqh">
             <span className="lab">{sec?.items?.[0]?.title ?? "Companies advised"}</span>

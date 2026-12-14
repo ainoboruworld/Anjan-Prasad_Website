@@ -3075,3 +3075,8 @@ nav .logo.lockup .wm{font:500 10px/1.2 var(--font-sans);letter-spacing:.24em;pad
 @media(max-width:360px){
 nav .logo.lockup .wm{display:none}
 }
+
+/* Brands built strip: logo with its role beneath, every item on one baseline. */
+.mq-venture li{height:auto;flex-direction:column;justify-content:center;gap:14px}
+.mq-venture .vl{display:flex;align-items:center;justify-content:center;height:44px}
+.mq-venture .vrole{font:600 13px/1 var(--font-sans);letter-spacing:.14em;text-transform:uppercase;color:#D6E2EE;white-space:nowrap;text-align:center}
