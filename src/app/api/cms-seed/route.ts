@@ -81,7 +81,7 @@ const SECTIONS: SeedSection[] = [
     key: "home-hero",
     page: "Home",
     sectionTitle: "Hero",
-    imagePath: "/images/hero-anjan.webp",
+    imagePath: "/images/hero-anjan-new.webp",
     heading: "Build a Business That *Outlasts You.*",
     body: "I work with founders on the decisions that shape their businesses, from finding product-market fit to pricing, profitability and scaling. The goal is simple: build a business that grows with purpose and stands on its own.",
   },
