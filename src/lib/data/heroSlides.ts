@@ -40,7 +40,8 @@ export function defaultSlide(sec?: PageSection): HeroSlide {
     body: sec?.body ?? HERO_DEFAULTS.body,
     ctaLabel: HERO_DEFAULTS.ctaLabel,
     ctaHref: HERO_DEFAULTS.ctaHref,
-    imageUrl: sec?.imageUrl ?? HERO_DEFAULTS.imageUrl,
-    imageAlt: sec?.imageAlt ?? HERO_DEFAULTS.imageAlt,
+    // Pinned to the desk photo: the Studio image kept bringing back an older portrait.
+    imageUrl: HERO_DEFAULTS.imageUrl,
+    imageAlt: HERO_DEFAULTS.imageAlt,
   };
 }
