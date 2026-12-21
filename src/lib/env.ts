@@ -16,7 +16,7 @@ function normalizeSupabaseUrl(raw: string): string {
 
 /** Public (browser-safe) configuration. */
 export const env = {
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://anjanprasad.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.anjanprasad.com",
   supabase: {
     url: normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL ?? ""),
     anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? "",
